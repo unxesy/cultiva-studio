@@ -1,6 +1,14 @@
 import { renderToStaticMarkup } from "react-dom/server";
-import { Gallery, demoLabel } from "../render/Gallery";
-import type { Project } from "../domain/project";
+import { Gallery } from "../render/Gallery";
+import {
+  agendaDays,
+  day,
+  demoLabel,
+  publicNumbers,
+  publicProject,
+  safeUrl,
+  type Project,
+} from "../domain/project";
 import sheet from "../render/sheet.css?raw";
 import tokens from "../styles/tokens.css?raw";
 import gallery from "../render/galeria/galeria.css?raw";
@@ -15,55 +23,104 @@ export function html(p: Project) {
     tokens +
     gallery +
     sheet +
-    "body{margin:0;background:var(--c-table)}.g-doc{overflow-wrap:anywhere;margin:auto}.g-closing dl{grid-template-columns:minmax(0,auto) minmax(0,1fr)}</style></head><body>" +
+    "body{margin:0;background:var(--c-table)}</style></head><body>" +
     renderToStaticMarkup(<Gallery p={p} />) +
     "</body></html>"
   );
 }
-export function plain(p: Project) {
-  const doc = new DOMParser().parseFromString(
-    renderToStaticMarkup(<Gallery p={p} />),
-    "text/html",
-  );
-  doc.querySelectorAll(".g-colophon,.g-demo-flag").forEach((n) => n.remove());
-  doc
-    .querySelectorAll(
-      ".g-day__label,.g-work__head,.g-project__head,.g-cover__byline",
-    )
-    .forEach((el) => {
-      if (el.matches(".g-work__head")) {
-        const author = el.querySelector(".g-work__author");
-        if (author) el.after(author);
-      }
-      const content = Array.from(el.childNodes, (n) =>
-        n.textContent?.trim(),
-      ).filter(Boolean);
-      el.textContent = content.join(el.matches(".g-day__label") ? ", " : " · ");
-    });
-  const parts: string[] = p.isDemo ? [demoLabel] : [];
-  function walk(n: Node) {
-    if (n.nodeType === 3) {
-      const s = n.textContent?.trim();
-      if (s) parts.push(s);
-      return;
-    }
-    if (n instanceof Element && n.tagName === "DT") {
-      parts.push(
-        n.textContent + ": " + (n.nextElementSibling?.textContent || ""),
+export function plain(source: Project) {
+  const p = publicProject(source);
+  const m = p.meta;
+  const numbers = publicNumbers(p);
+  const join = (...values: (string | undefined)[]) =>
+    values.filter(Boolean).join(" · ");
+  const labeled = (label: string, value?: string) =>
+    value ? label + ": " + value : undefined;
+  const lines = (...values: (string | undefined)[]) =>
+    values.filter(Boolean).join("\n");
+  const blocks = [
+    lines(
+      p.isDemo ? demoLabel : undefined,
+      m.title.toLocaleUpperCase("pt-BR"),
+      m.initiative,
+      m.subtitle,
+      m.period,
+    ),
+    m.introduction,
+  ];
+  if (p.kind === "programacao") {
+    for (const [date, items] of agendaDays(p.items)) {
+      const [weekday, label] = date ? day(date) : ["", "Data a confirmar"];
+      blocks.push(
+        weekday
+          ? weekday[0].toLocaleUpperCase("pt-BR") +
+              weekday.slice(1) +
+              ", " +
+              label
+          : label,
       );
-      return;
+      for (const item of items) {
+        const start = item.startTime;
+        const end = item.endTime;
+        const time =
+          start && end
+            ? start + "–" + end + (end < start ? " (dia seguinte)" : "")
+            : start || "Horário a confirmar";
+        blocks.push(
+          lines(
+            join(time, item.title),
+            join(item.venue, item.category),
+            labeled("Entrada", item.admission),
+            labeled("Classificação", item.ageRating),
+            labeled("Acessibilidade", item.accessibility?.join(", ")),
+            item.description,
+            item.assetId
+              ? labeled("Crédito da imagem", item.credit)
+              : undefined,
+          ),
+        );
+      }
     }
-    if (n instanceof Element && n.tagName === "DD") return;
-    n.childNodes.forEach(walk);
-    if (n instanceof Element && n.tagName === "A")
-      parts.push(n.getAttribute("href")!);
-    if (
-      n instanceof Element &&
-      ["ARTICLE", "HEADER", "LI", "SECTION"].includes(n.tagName) &&
-      parts.at(-1) !== ""
-    )
-      parts.push("");
+  } else {
+    for (const item of p.items) {
+      const heading = join(numbers.get(item.id), item.title);
+      const details =
+        p.kind === "catalogo"
+          ? [
+              item.author,
+              labeled("Ano", item.year),
+              labeled("Técnica", item.technique),
+              labeled("Dimensões", item.dimensions),
+              labeled("Categoria", item.category),
+            ]
+          : [item.role, join(item.period, item.venue), item.highlight];
+      blocks.push(
+        lines(
+          heading,
+          ...details,
+          item.description,
+          item.externalUrl && safeUrl(item.externalUrl)
+            ? item.externalUrl
+            : undefined,
+          item.assetId ? labeled("Crédito da imagem", item.credit) : undefined,
+        ),
+      );
+    }
   }
-  walk(doc.body);
-  return parts.join("\n").trim();
+  if (m.contacts?.length)
+    blocks.push(
+      lines(
+        "Contato",
+        ...m.contacts.map((c) =>
+          c.label ? labeled(c.label, c.value) : c.value,
+        ),
+      ),
+    );
+  blocks.push(
+    lines(
+      m.coverAssetId ? labeled("Crédito da capa", m.coverCredit) : undefined,
+      labeled("Créditos", m.credits),
+    ),
+  );
+  return blocks.filter(Boolean).join("\n\n");
 }

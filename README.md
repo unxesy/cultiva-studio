@@ -2,7 +2,7 @@
 
 Estúdio editorial gratuito para catálogos, portfólios e programações culturais. Identidade **Prelo & Sulco**, criada por Claire.
 
-**Estado em 08/12/2026.** A v1 está implementada para revisão local. A aplicação roda inteiramente no navegador. Os resultados, amostras de impressão e pendências de aceite estão no [relatório de QA](docs/qa/RESULTADOS.md).
+**Estado em 08/12/2026.** A v1 está implementada para revisão local. A aplicação roda inteiramente no navegador. Veja a [consolidação da RC.2](docs/qa/CONSOLIDACAO-RC2.md) para as correções e os testes atuais e o [relatório de QA da implementação inicial](docs/qa/RESULTADOS.md) para a referência anterior.
 
 ## Rodar a aplicação
 

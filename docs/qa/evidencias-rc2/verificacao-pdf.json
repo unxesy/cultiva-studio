@@ -1,0 +1,200 @@
+[
+  {
+    "arquivo": "catalogo-chrome.pdf",
+    "navegador": "chrome",
+    "paginas": 6,
+    "verificacoes": {
+      "A4": true,
+      "texto_em_todas_as_paginas": true,
+      "titulo": true,
+      "todos_os_itens_visiveis": true,
+      "ocultos_ausentes": true,
+      "selo_conforme_documento": true,
+      "controles_ausentes": true,
+      "colofao": true,
+      "inicio_das_descricoes_com_titulo": true
+    }
+  },
+  {
+    "arquivo": "catalogo-firefox.pdf",
+    "navegador": "firefox",
+    "paginas": 6,
+    "verificacoes": {
+      "A4": true,
+      "texto_em_todas_as_paginas": true,
+      "titulo": true,
+      "todos_os_itens_visiveis": true,
+      "ocultos_ausentes": true,
+      "selo_conforme_documento": true,
+      "controles_ausentes": true,
+      "colofao": true,
+      "inicio_das_descricoes_com_titulo": true
+    }
+  },
+  {
+    "arquivo": "catalogo-msedge.pdf",
+    "navegador": "msedge",
+    "paginas": 6,
+    "verificacoes": {
+      "A4": true,
+      "texto_em_todas_as_paginas": true,
+      "titulo": true,
+      "todos_os_itens_visiveis": true,
+      "ocultos_ausentes": true,
+      "selo_conforme_documento": true,
+      "controles_ausentes": true,
+      "colofao": true,
+      "inicio_das_descricoes_com_titulo": true
+    }
+  },
+  {
+    "arquivo": "estresse-chrome.pdf",
+    "navegador": "chrome",
+    "paginas": 4,
+    "verificacoes": {
+      "A4": true,
+      "texto_em_todas_as_paginas": true,
+      "titulo": true,
+      "todos_os_itens_visiveis": true,
+      "ocultos_ausentes": true,
+      "selo_conforme_documento": true,
+      "controles_ausentes": true,
+      "colofao": true,
+      "inicio_das_descricoes_com_titulo": true
+    }
+  },
+  {
+    "arquivo": "estresse-firefox.pdf",
+    "navegador": "firefox",
+    "paginas": 4,
+    "verificacoes": {
+      "A4": true,
+      "texto_em_todas_as_paginas": true,
+      "titulo": true,
+      "todos_os_itens_visiveis": true,
+      "ocultos_ausentes": true,
+      "selo_conforme_documento": true,
+      "controles_ausentes": true,
+      "colofao": true,
+      "inicio_das_descricoes_com_titulo": true
+    }
+  },
+  {
+    "arquivo": "estresse-msedge.pdf",
+    "navegador": "msedge",
+    "paginas": 4,
+    "verificacoes": {
+      "A4": true,
+      "texto_em_todas_as_paginas": true,
+      "titulo": true,
+      "todos_os_itens_visiveis": true,
+      "ocultos_ausentes": true,
+      "selo_conforme_documento": true,
+      "controles_ausentes": true,
+      "colofao": true,
+      "inicio_das_descricoes_com_titulo": true
+    }
+  },
+  {
+    "arquivo": "portfolio-chrome.pdf",
+    "navegador": "chrome",
+    "paginas": 4,
+    "verificacoes": {
+      "A4": true,
+      "texto_em_todas_as_paginas": true,
+      "titulo": true,
+      "todos_os_itens_visiveis": true,
+      "ocultos_ausentes": true,
+      "selo_conforme_documento": true,
+      "controles_ausentes": true,
+      "colofao": true,
+      "inicio_das_descricoes_com_titulo": true
+    }
+  },
+  {
+    "arquivo": "portfolio-firefox.pdf",
+    "navegador": "firefox",
+    "paginas": 4,
+    "verificacoes": {
+      "A4": true,
+      "texto_em_todas_as_paginas": true,
+      "titulo": true,
+      "todos_os_itens_visiveis": true,
+      "ocultos_ausentes": true,
+      "selo_conforme_documento": true,
+      "controles_ausentes": true,
+      "colofao": true,
+      "inicio_das_descricoes_com_titulo": true
+    }
+  },
+  {
+    "arquivo": "portfolio-msedge.pdf",
+    "navegador": "msedge",
+    "paginas": 4,
+    "verificacoes": {
+      "A4": true,
+      "texto_em_todas_as_paginas": true,
+      "titulo": true,
+      "todos_os_itens_visiveis": true,
+      "ocultos_ausentes": true,
+      "selo_conforme_documento": true,
+      "controles_ausentes": true,
+      "colofao": true,
+      "inicio_das_descricoes_com_titulo": true
+    }
+  },
+  {
+    "arquivo": "programacao-chrome.pdf",
+    "navegador": "chrome",
+    "paginas": 2,
+    "verificacoes": {
+      "A4": true,
+      "texto_em_todas_as_paginas": true,
+      "titulo": true,
+      "todos_os_itens_visiveis": true,
+      "ocultos_ausentes": true,
+      "selo_conforme_documento": true,
+      "controles_ausentes": true,
+      "colofao": true,
+      "agenda_em_ate_tres_paginas": true,
+      "primeira_atividade_na_abertura": true,
+      "fechamento_com_atividade": true
+    }
+  },
+  {
+    "arquivo": "programacao-firefox.pdf",
+    "navegador": "firefox",
+    "paginas": 2,
+    "verificacoes": {
+      "A4": true,
+      "texto_em_todas_as_paginas": true,
+      "titulo": true,
+      "todos_os_itens_visiveis": true,
+      "ocultos_ausentes": true,
+      "selo_conforme_documento": true,
+      "controles_ausentes": true,
+      "colofao": true,
+      "agenda_em_ate_tres_paginas": true,
+      "primeira_atividade_na_abertura": true,
+      "fechamento_com_atividade": true
+    }
+  },
+  {
+    "arquivo": "programacao-msedge.pdf",
+    "navegador": "msedge",
+    "paginas": 2,
+    "verificacoes": {
+      "A4": true,
+      "texto_em_todas_as_paginas": true,
+      "titulo": true,
+      "todos_os_itens_visiveis": true,
+      "ocultos_ausentes": true,
+      "selo_conforme_documento": true,
+      "controles_ausentes": true,
+      "colofao": true,
+      "agenda_em_ate_tres_paginas": true,
+      "primeira_atividade_na_abertura": true,
+      "fechamento_com_atividade": true
+    }
+  }
+]

@@ -1,4 +1,4 @@
-import type { Project } from "../domain/project";
+import { parseProject, type Project } from "../domain/project";
 export function download(body: string, name: string, type: string) {
   const url = URL.createObjectURL(new Blob([body], { type }));
   const a = document.createElement("a");
@@ -9,8 +9,8 @@ export function download(body: string, name: string, type: string) {
 }
 export function backup(p: Project) {
   download(
-    JSON.stringify(p),
-    (p.meta.title || "Projeto") + ".cultiva.json",
+    JSON.stringify(parseProject(p)),
+    (p.meta.title.trim() || "Projeto") + ".cultiva.json",
     "application/json",
   );
 }

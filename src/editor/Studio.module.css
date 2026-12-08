@@ -260,9 +260,7 @@ small {
 .proof [data-selected="true"]:focus-visible {
   outline-width: 3px;
 }
-.proof :global(.g-closing dl) {
-  grid-template-columns: minmax(0, auto) minmax(0, 1fr);
-}
+
 .inspector .tabs,
 .actions,
 .mobileTabs {
@@ -344,7 +342,7 @@ legend {
   cursor: pointer;
 }
 .inspector :global(.file):focus-within,
-.swatches label:focus-within {
+.swatches input:focus-visible + span {
   outline: 2px solid var(--c-focus);
 }
 .swatches {
@@ -512,4 +510,63 @@ legend {
   .proof [data-selected="true"]::before {
     display: none;
   }
+}
+.banner button[aria-label] {
+  min-width: 44px;
+}
+.bar {
+  gap: 16px;
+}
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--c-text-muted);
+}
+.bar > small {
+  border: 1px solid var(--c-border-control);
+  padding: 4px 7px;
+  border-radius: 4px;
+}
+.proof [data-selected] {
+  position: relative;
+  scroll-margin-block-start: 30px;
+}
+.proof :global(.g-edit-item) {
+  position: absolute;
+  inset: 0 0 auto auto;
+  z-index: 1;
+  max-width: 100%;
+  background: var(--c-bg);
+}
+.proof :global(.g-edit-item:not(:focus-visible)) {
+  clip-path: inset(50%);
+  inline-size: 1px;
+  block-size: 1px;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0;
+  white-space: nowrap;
+}
+.proof [data-selected]:hover {
+  cursor: pointer;
+}
+@media (max-width: 767px) {
+  .bar {
+    gap: 6px;
+  }
+  .dialog {
+    margin: auto auto 0;
+    width: 100%;
+    max-width: none;
+    border-radius: 10px 10px 0 0;
+  }
+}
+.dialog .danger {
+  background: var(--c-danger);
+  color: var(--c-on-action);
+}
+.swatches b,
+.swatches small {
+  display: block;
 }

@@ -8,7 +8,13 @@ import "./render/galeria/galeria.css";
 import "./render/sheet.css";
 import { createRoot } from "react-dom/client";
 import { useEffect, useRef, useState } from "react";
-import { kinds, asCopy, type Project, type Kind } from "./domain/project";
+import {
+  kinds,
+  asCopy,
+  validDate,
+  type Project,
+  type Kind,
+} from "./domain/project";
 import { importFile } from "./domain/images";
 import {
   set,
@@ -17,6 +23,7 @@ import {
   save,
   insertCopy,
   settled,
+  pendingEdits,
 } from "./storage/store";
 import { Start } from "./editor/Start";
 import { Editor } from "./editor/Editor";
@@ -34,7 +41,24 @@ function route(id?: string) {
   history.replaceState(null, "", url);
 }
 function open(p: Project, existing = false) {
-  set({ selected: "cover", error: "" });
+  const drafts: ReturnType<typeof useStudio.getState>["drafts"] = {};
+  const items = p.items.map((item) => {
+    if (!item.date || validDate(item.date)) return item;
+    drafts[item.id + ":date"] = {
+      value: item.date,
+      message:
+        "Data recuperada da versão anterior. Informe um ano de quatro dígitos.",
+    };
+    return { ...item, date: undefined };
+  });
+  p = { ...p, items };
+  set({
+    selected: "cover",
+    error: "",
+    writeError: "",
+    mediaErrors: [],
+    drafts,
+  });
   if (existing) set({ project: p, status: "Salvo neste navegador" });
   else void save(p);
   route(p.id);
@@ -46,24 +70,49 @@ async function demo(kind: Kind) {
   open(asCopy(await importFile(new File([await res.blob()], "exemplo.json"))));
 }
 async function canLeave() {
+  if (useStudio.getState().mediaPending) return false;
   await settled();
+  const state = useStudio.getState();
   return (
-    !useStudio.getState().project ||
-    useStudio.getState().status !== "Não foi possível salvar" ||
-    confirm("Sair sem salvar a edição em memória?")
+    !state.project ||
+    !pendingEdits(state) ||
+    confirm("Sair e descartar as edições que ficaram somente nesta aba?")
   );
 }
 function App() {
-  const { project, error: message, status } = useStudio(),
+  const {
+      project,
+      error: message,
+      writeError,
+      mediaErrors,
+      drafts,
+    } = useStudio(),
     input = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
+  const running = useRef(false);
+  const shouldProtect = useStudio(
+    (state) => !!state.project && pendingEdits(state),
+  );
+  useEffect(() => {
+    if (!shouldProtect) return;
+    const protect = (event: BeforeUnloadEvent) => {
+      if (!pendingEdits(useStudio.getState())) return;
+      event.preventDefault();
+      event.returnValue = "";
+    };
+    window.addEventListener("beforeunload", protect);
+    return () => window.removeEventListener("beforeunload", protect);
+  }, [shouldProtect]);
   async function run(fn: () => Promise<void>) {
+    if (running.current) return;
+    running.current = true;
     setBusy(true);
     try {
       await fn();
     } catch (e) {
       error((e as Error).message);
     } finally {
+      running.current = false;
       setBusy(false);
     }
   }
@@ -98,13 +147,51 @@ function App() {
       {message && (
         <div data-ui className={css.error} role="alert">
           {message}
-          {project && status === "Não foi possível salvar" && (
-            <button onClick={() => backup(project)}>
-              Baixar backup (.cultiva.json)
-            </button>
-          )}
           <button aria-label="Fechar aviso" onClick={() => error("")}>
             ×
+          </button>
+        </div>
+      )}
+      {project && writeError && (
+        <div data-ui className={css.error} role="alert">
+          {writeError}
+          <button
+            onClick={() => {
+              try {
+                backup(project);
+              } catch (e) {
+                error((e as Error).message);
+              }
+            }}
+          >
+            Baixar backup (.cultiva.json)
+          </button>
+          <button onClick={() => void save(useStudio.getState().project!)}>
+            Tentar salvar
+          </button>
+        </div>
+      )}
+      {project && mediaErrors.length > 0 && (
+        <div data-ui className={css.error} role="alert">
+          <div>
+            Fotos recusadas
+            <ul>
+              {mediaErrors.map((msg, i) => (
+                <li key={i}>{msg}</li>
+              ))}
+            </ul>
+          </div>
+          <button onClick={() => set({ mediaErrors: [] })}>
+            Dispensar avisos das fotos
+          </button>
+        </div>
+      )}
+      {project && Object.keys(drafts).length > 0 && (
+        <div data-ui className={css.error}>
+          Corrija os campos pendentes ou descarte seus valores. O backup usa
+          somente os dados válidos.
+          <button onClick={() => set({ drafts: {} })}>
+            Descartar valores inválidos
           </button>
         </div>
       )}
@@ -116,19 +203,31 @@ function App() {
       {project ? (
         <Editor
           key={project.id}
+          busy={busy}
           p={project}
           importer={importer}
-          open={async (p) => {
-            if (await canLeave()) open(p);
-          }}
-          home={async () => {
-            if (!(await canLeave())) return;
-            set({ project: undefined, error: "" });
-            route();
-          }}
+          open={(p) =>
+            void run(async () => {
+              if (await canLeave()) open(p);
+            })
+          }
+          home={() =>
+            void run(async () => {
+              if (!(await canLeave())) return;
+              set({
+                project: undefined,
+                error: "",
+                writeError: "",
+                mediaErrors: [],
+                drafts: {},
+              });
+              route();
+            })
+          }
         />
       ) : (
         <Start
+          busy={busy}
           open={open}
           demo={(k) => void run(() => demo(k))}
           error={error}

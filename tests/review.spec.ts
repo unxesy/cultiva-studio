@@ -129,19 +129,19 @@ test("Biblioteca, selo e exclusão confirmada", async ({ page }) => {
   await expect(
     page.getByRole("button", { name: "Abrir", exact: true }),
   ).toHaveCount(2);
-  page.once("dialog", (d) => d.dismiss());
   await page
     .getByRole("button", { name: "Excluir", exact: true })
     .first()
     .click();
+  await page.getByRole("button", { name: "Cancelar", exact: true }).click();
   await expect(
     page.getByRole("button", { name: "Abrir", exact: true }),
   ).toHaveCount(2);
-  page.once("dialog", (d) => d.accept());
   await page
     .getByRole("button", { name: "Excluir", exact: true })
     .first()
     .click();
+  await page.getByRole("button", { name: "Confirmar exclusão" }).click();
   await expect(
     page.getByRole("button", { name: "Abrir", exact: true }),
   ).toHaveCount(1);

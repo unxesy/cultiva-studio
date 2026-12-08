@@ -1,8 +1,7 @@
-import { useRef, useState } from "react";
+import { useId } from "react";
 import { ImagePlus } from "lucide-react";
-import { photo } from "../domain/images";
-import { safeUrl, type Project, type Item } from "../domain/project";
-import { useStudio } from "../storage/store";
+import { safeUrl, validDate, type Project, type Item } from "../domain/project";
+import { queuePhotos, updateDraft, useStudio } from "../storage/store";
 export type Change = (fn: (p: Project) => Project) => void;
 export function Field({
   name,
@@ -10,52 +9,49 @@ export function Field({
   change,
   type = "text",
   required = false,
+  draftKey,
 }: {
   name: string;
   value?: string;
   change: (v: string) => void;
   type?: string;
   required?: boolean;
+  draftKey?: string;
 }) {
-  const [invalid, setInvalid] = useState("");
+  const errorId = useId();
+  const draft = useStudio((s) => (draftKey ? s.drafts[draftKey] : undefined));
   const props = {
-    value,
+    value: draft?.value ?? value,
+    "aria-invalid": draft ? true : undefined,
+    "aria-describedby": draft ? errorId : undefined,
     onChange: (
       e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
     ) => {
-      change(e.target.value);
-      setInvalid("");
+      const raw = e.target.value;
+      const next = type === "url" ? raw.trim() : raw;
+      let message: string | undefined;
+      if (type === "url" && next && !safeUrl(next))
+        message = "Informe um link HTTP ou HTTPS.";
+      if (
+        type === "date" &&
+        (!validDate(next) ||
+          (e.target instanceof HTMLInputElement && e.target.validity.badInput))
+      )
+        message = "Informe uma data válida com ano de quatro dígitos.";
+      if (draftKey) updateDraft(draftKey, raw, message);
+      if (!message) change(next);
     },
   };
-  const [draft, setDraft] = useState<string>();
   return (
     <label>
       {name}
       {!required && <small> (opcional)</small>}
       {type === "area" ? (
         <textarea {...props} />
-      ) : type === "url" ? (
-        <input
-          type="url"
-          value={draft ?? value}
-          onChange={(e) => {
-            setDraft(e.target.value);
-            setInvalid("");
-          }}
-          onBlur={() => {
-            const v = (draft ?? value).trim();
-            if (v && !safeUrl(v)) {
-              setInvalid("Informe um link HTTP ou HTTPS.");
-              return;
-            }
-            change(v);
-            setDraft(undefined);
-          }}
-        />
       ) : (
         <input type={type} {...props} />
       )}
-      {invalid && <span role="alert">{invalid}</span>}
+      {draft && <span id={errorId}>{draft.message}</span>}
     </label>
   );
 }
@@ -68,10 +64,7 @@ export function ImageField({
   item?: Item;
   change: Change;
 }) {
-  const queue = useRef(Promise.resolve());
-  const [status, setStatus] = useState("");
-  const id = item?.id,
-    target = p.id;
+  const id = item?.id;
   const ref = item ? item.assetId : p.meta.coverAssetId;
   const asset = p.assets.find((a) => a.id === ref);
   function update(doc: Project, fields: Record<string, string | undefined>) {
@@ -83,49 +76,7 @@ export function ImageField({
       : { ...doc, meta: { ...doc.meta, ...fields } };
   }
   function add(files: File[]) {
-    queue.current = queue.current.then(() => process(files));
-    return queue.current;
-  }
-  async function process(files: File[]) {
-    if (useStudio.getState().project?.id !== target) return;
-    if (!files.length) return;
-    const errors = [];
-    let attached = false;
-    for (const [index, f] of files.entries()) {
-      setStatus("Processando foto… " + (index + 1) + " de " + files.length);
-      try {
-        const a = await photo(f);
-        if (useStudio.getState().project?.id !== target) return;
-        change((doc) => {
-          if (!attached) {
-            const next = update(
-              doc,
-              item
-                ? { assetId: a.id, alt: "", credit: "" }
-                : { coverAssetId: a.id, coverAlt: "", coverCredit: "" },
-            );
-            return { ...next, assets: [...next.assets, a] };
-          }
-          return {
-            ...doc,
-            assets: [...doc.assets, a],
-            items: [
-              ...doc.items,
-              {
-                id: crypto.randomUUID(),
-                title: f.name,
-                hidden: false,
-                assetId: a.id,
-              },
-            ],
-          };
-        });
-        attached = true;
-      } catch (e) {
-        errors.push(f.name + " — " + (e as Error).message);
-      }
-    }
-    setStatus(errors.join("\n"));
+    queuePhotos(p.id, id, files);
   }
   return (
     <fieldset
@@ -153,7 +104,6 @@ export function ImageField({
         />
       </label>
       <small>JPEG, PNG ou WebP. Fotos adicionais criam itens.</small>
-      {status && <p role="status">{status}</p>}
       {asset && (
         <>
           <button
@@ -289,6 +239,7 @@ export function Content({
             key={key}
             name={name}
             type={type}
+            draftKey={item.id + ":" + key}
             value={item[key] as string}
             change={(v) => edit(key, v)}
           />

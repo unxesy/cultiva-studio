@@ -1,13 +1,15 @@
 import { Fragment } from "react";
 import {
   day,
+  agendaDays,
+  publicNumbers,
+  demoLabel,
   names,
   safeUrl,
   publicProject,
   type Project,
   type Item,
 } from "../domain/project";
-export const demoLabel = "Exemplo · demonstração";
 function Line({ value, cls }: { value?: string; cls: string }) {
   return value?.trim() ? <p className={cls}>{value}</p> : null;
 }
@@ -46,6 +48,7 @@ export function Gallery({
   const p = publicProject(source),
     m = p.meta,
     items = p.items,
+    numbers = publicNumbers(p),
     assets = new Map(p.assets.map((a) => [a.id, a]));
   function figure(id?: string, alt?: string, credit?: string, cover = false) {
     const a = id && assets.get(id);
@@ -96,45 +99,48 @@ export function Gallery({
       id: i.id,
       ...(select
         ? {
-            tabIndex: 0,
-            "aria-label": "Editar " + i.title,
-            "data-unit":
-              {
-                catalogo: "Obra",
-                portfolio: "Trabalho",
-                programacao: "Atividade",
-              }[p.kind] +
-              " · Nº " +
-              String(items.indexOf(i) + 1).padStart(2, "0"),
+            "data-unit": numbers.get(i.id),
             "data-selected": selected === i.id,
-            onClick: () => select(i.id),
-            onKeyDown: (e: React.KeyboardEvent) => {
-              if (
-                e.target === e.currentTarget &&
-                ["Enter", " "].includes(e.key)
-              ) {
-                e.preventDefault();
-                select(i.id);
-              }
+            onClick: (e: React.MouseEvent) => {
+              if (!(e.target as HTMLElement).closest("a, button")) select(i.id);
             },
           }
         : {}),
     };
   }
+  function editItem(i: Item) {
+    return (
+      select && (
+        <button
+          type="button"
+          data-ui
+          tabIndex={0}
+          className="g-edit-item"
+          onClick={() => select(i.id)}
+        >
+          Editar {numbers.get(i.id)}, {i.title || "Sem título"}
+        </button>
+      )
+    );
+  }
   function event(i: Item) {
     return (
       <li key={i.id} className="g-event" {...target(i)}>
-        <p className="g-event__time">
-          {i.startTime || "Horário a confirmar"}
-          {i.startTime && i.endTime && (
-            <span>
-              até {i.endTime}
-              {i.endTime < i.startTime ? " (dia seguinte)" : ""}
-            </span>
-          )}
-        </p>
-        <div className="g-event__body">
+        {editItem(i)}
+        <div className="g-event-heading">
+          <p className="g-event__time">
+            {i.startTime || "Horário a confirmar"}
+            {i.startTime && i.endTime && (
+              <span>
+                até {i.endTime}
+                {i.endTime < i.startTime ? " (dia seguinte)" : ""}
+              </span>
+            )}
+          </p>
           <h3 className="g-event__title">{i.title}</h3>
+        </div>
+        <div className="g-event__body">
+          {itemFigure(i)}
           <Line
             value={[i.venue, i.category].filter(Boolean).join(" · ")}
             cls="g-event__where"
@@ -151,17 +157,11 @@ export function Gallery({
             ]}
           />
           <Line cls="g-event__text" value={i.description} />
-          {itemFigure(i)}
         </div>
       </li>
     );
   }
-  const groups = new Map<string, Item[]>();
-  for (const i of items) {
-    const k = i.date || "";
-    if (!groups.has(k)) groups.set(k, []);
-    groups.get(k)!.push(i);
-  }
+  const groups = agendaDays(items);
   return (
     <article
       className={"g-doc g-doc--" + p.kind}
@@ -203,14 +203,11 @@ export function Gallery({
                 key={date}
                 className={"g-day " + (!date ? "g-day--tbc" : "")}
               >
-                <div className="g-day-start">
-                  <h2 className="g-day__label">
-                    <span className="g-meta g-meta--pigment">{weekday}</span>
-                    {label}
-                  </h2>
-                  <ul>{event(entries[0])}</ul>
-                </div>
-                {entries.length > 1 && <ul>{entries.slice(1).map(event)}</ul>}
+                <h2 className="g-day__label">
+                  <span className="g-meta g-meta--pigment">{weekday}</span>
+                  {label}
+                </h2>
+                <ul>{entries.map(event)}</ul>
               </section>
             );
           })}
@@ -218,14 +215,15 @@ export function Gallery({
       ) : (
         <section className={p.kind === "catalogo" ? "g-works" : "g-projects"}>
           {p.kind === "portfolio" && items.length > 0 && (
-            <h2 className="g-meta g-section-label">Trabalhos</h2>
+            <h2 className="g-meta g-meta--pigment g-section-label">
+              Trabalhos
+            </h2>
           )}
-          {items.map((i, n) => {
-            const num = (
-              <span className="g-num">Nº {String(n + 1).padStart(2, "0")}</span>
-            );
+          {items.map((i) => {
+            const num = <span className="g-num">{numbers.get(i.id)}</span>;
             return p.kind === "catalogo" ? (
               <article key={i.id} className="g-work" {...target(i)}>
+                {editItem(i)}
                 {itemFigure(i)}
                 <div className="g-work__head">
                   {num}
@@ -245,6 +243,7 @@ export function Gallery({
               </article>
             ) : (
               <article key={i.id} className="g-project" {...target(i)}>
+                {editItem(i)}
                 <div className="g-project-start">
                   <div className="g-project__head">
                     {num}
@@ -280,7 +279,23 @@ export function Gallery({
           {m.contacts?.some((c) => c.value.trim()) && (
             <section>
               <h2 className="g-meta">Contato</h2>
-              <Facts cls="" rows={m.contacts.map((c) => [c.label, c.value])} />
+              <ul className="g-contacts">
+                {m.contacts.map(({ label, value }, i) => (
+                  <li key={i}>
+                    {label && <strong>{label}</strong>}
+                    <span>
+                      {value
+                        .split(/(?<=[@./])(?=[^\s@./]{4})/)
+                        .map((part, j) => (
+                          <Fragment key={j}>
+                            {j > 0 && <wbr />}
+                            {part}
+                          </Fragment>
+                        ))}
+                    </span>
+                  </li>
+                ))}
+              </ul>
             </section>
           )}
           {m.credits?.trim() && (

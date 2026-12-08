@@ -11,7 +11,7 @@ evidencias = Path(sys.argv[1] if len(sys.argv) > 1 else "test-results/evidencias
 
 
 def compacto(texto):
-    return re.sub(r"\s+", "", unicodedata.normalize("NFKC", texto)).casefold()
+    return re.sub(r"[\s\u00ad]+", "", unicodedata.normalize("NFKC", texto)).casefold()
 
 
 def auditar(arquivo):
@@ -37,6 +37,18 @@ def auditar(arquivo):
                                    ["Salvo neste navegador", "Importar projeto", "Começar em branco"]),
         "colofao": compacto("Composto no CULTIVA Studio") in texto,
     }
+    ativos = [i for i in projeto["items"] if not i["hidden"]]
+    if modalidade in ("catalogo", "portfolio", "estresse"):
+        verificacoes["inicio_das_descricoes_com_titulo"] = all(
+            any(compacto(i["title"]) in p and compacto(" ".join(i["description"].split()[:7])) in p
+                for p in textos) for i in ativos if i.get("description", "").strip()
+        )
+    if modalidade == "programacao":
+        verificacoes["agenda_em_ate_tres_paginas"] = len(paginas) <= 3
+        verificacoes["primeira_atividade_na_abertura"] = compacto(ativos[0]["title"]) in textos[0]
+        verificacoes["fechamento_com_atividade"] = any(
+            compacto(i["title"]) in textos[-1] for i in ativos
+        )
     return {"arquivo": arquivo.name, "navegador": navegador, "paginas": len(paginas),
             "verificacoes": verificacoes}
 

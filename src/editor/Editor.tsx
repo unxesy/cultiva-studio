@@ -10,6 +10,7 @@ import {
   Copy,
   FileCode,
   Info,
+  X,
 } from "lucide-react";
 import {
   names,
@@ -17,26 +18,32 @@ import {
   pigments,
   blank,
   visible,
+  publicNumbers,
   type Project,
 } from "../domain/project";
-import { useStudio, set, save } from "../storage/store";
+import { useStudio, set, save, updateDraft } from "../storage/store";
 import { Content, type Change } from "./Fields";
+import { useDeleteDialog } from "./DeleteDialog";
 import { Proof } from "./Proof";
 import { backup, download } from "../export/download";
 import symbol from "../assets/brand/symbol-medium.svg";
 import css from "./Studio.module.css";
+import tokens from "../../design/tokens.json";
 export function Editor({
   p,
+  busy,
   home,
   importer,
   open,
 }: {
   p: Project;
+  busy: boolean;
   home: () => void;
   importer: () => void;
   open: (p: Project) => void;
 }) {
-  const { selected, status } = useStudio();
+  const { confirmDelete, deletionDialog } = useDeleteDialog();
+  const { selected, status, mediaPending, drafts } = useStudio();
   const [finish, setFinish] = useState(false),
     [preview, setPreview] = useState(false),
     [banner, setBanner] = useState(true),
@@ -64,16 +71,23 @@ export function Editor({
     change((d) => ({ ...d, items: [...d.items, i] }));
     choose("item:" + i.id);
   };
+  const numbers = publicNumbers(p);
+  const hasDrafts = Object.keys(drafts).length > 0;
+  const saveStatus = mediaPending
+    ? "Processando fotos… (" + mediaPending + ")"
+    : status === "Não foi possível salvar" || status === "Salvando…"
+      ? status
+      : hasDrafts
+        ? "Campos pendentes"
+        : status;
   const choices = [
     ["cover", "Capa"],
     ["intro", "Apresentação"],
-    ...p.items.map((i, n) => [
+    ...p.items.map((i) => [
       "item:" + i.id,
-      "Nº " +
-        String(n + 1).padStart(2, "0") +
+      (numbers.get(i.id) || "Oculto") +
         " · " +
-        (i.title || "Sem título") +
-        (i.hidden ? " (oculto)" : ""),
+        (i.title.trim() || "Sem título"),
     ]),
     ["closing", "Contato e créditos"],
   ];
@@ -81,43 +95,49 @@ export function Editor({
     if (item)
       Array.from(proof.current?.querySelectorAll("[id]") || [])
         .find((el) => el.id === item.id)
-        ?.scrollIntoView({ block: "nearest" });
+        ?.scrollIntoView({ block: "start" });
   };
   useEffect(() => {
     if (preview) jump();
   }, [preview, selected]);
   const move = (delta: number) => {
     if (!item) return;
-    const next = [...p.items],
-      index = next.indexOf(item);
-    if (index + delta < 0 || index + delta >= next.length) return;
-    next.splice(index, 1);
-    next.splice(index + delta, 0, item);
-    change((d) => ({ ...d, items: next }));
+    change((d) => {
+      const items = [...d.items];
+      const index = items.findIndex((i) => i.id === item.id);
+      if (index < 0 || !items[index + delta]) return d;
+      const [entry] = items.splice(index, 1);
+      items.splice(index + delta, 0, entry);
+      return { ...d, items };
+    });
   };
   const exportAction = async (action: string) => {
-    if (action === "backup") {
-      backup(p);
-      dialog.current?.close();
-      return;
-    }
-    const missingCover = p.meta.coverAssetId && !p.meta.coverAlt?.trim();
-    const missing = visible(p).find((i) => i.assetId && !i.alt?.trim());
-    if (missingCover || missing) {
-      choose(missingCover ? "cover" : "item:" + missing!.id);
-      setPreview(false);
-      dialog.current?.close();
-      set({ error: "Preencha a descrição da imagem antes de exportar." });
-      return;
-    }
     try {
+      if (action === "backup") {
+        backup(p);
+        dialog.current?.close();
+        return;
+      }
+      if (mediaPending || hasDrafts) {
+        dialog.current?.close();
+        return;
+      }
+      const missingCover = p.meta.coverAssetId && !p.meta.coverAlt?.trim();
+      const missing = visible(p).find((i) => i.assetId && !i.alt?.trim());
+      if (missingCover || missing) {
+        choose(missingCover ? "cover" : "item:" + missing!.id);
+        setPreview(false);
+        dialog.current?.close();
+        set({ error: "Preencha a descrição da imagem antes de exportar." });
+        return;
+      }
       if (action === "pdf") {
         dialog.current?.close();
         window.print();
       } else if (action === "html") {
         download(
           (await import("../export/output")).html(p),
-          (p.meta.title || "Material") + ".html",
+          (p.meta.title.trim() || "Material") + ".html",
           "text/html",
         );
         dialog.current?.close();
@@ -142,7 +162,11 @@ export function Editor({
     dialog.current?.showModal();
   }
   return (
-    <div className={css.studio} data-view={preview ? "preview" : "edit"}>
+    <div
+      className={css.studio}
+      inert={busy}
+      data-view={preview ? "preview" : "edit"}
+    >
       <header className={css.bar} data-ui>
         <button
           onClick={home}
@@ -155,7 +179,10 @@ export function Editor({
         <strong>{p.meta.title || "Sem título"}</strong>
         <small>{names[p.kind]}</small>
         <span role="status" className={css.status}>
-          {status}
+          {saveStatus === "Salvo neste navegador" && (
+            <Check size={14} aria-hidden="true" />
+          )}
+          {saveStatus}
         </span>
         <button className={css.primary} onClick={showExport}>
           <Download size={17} />
@@ -170,12 +197,12 @@ export function Editor({
           </span>
           <button onClick={() => open(blank(p.kind))}>Começar em branco</button>
           <button aria-label="Dispensar aviso" onClick={() => setBanner(false)}>
-            ×
+            <X size={18} aria-hidden="true" />
           </button>
         </div>
       )}
       <div className={css.workspace}>
-        <aside className={css.structure} data-ui>
+        <aside className={css.structure} aria-label="Estrutura" data-ui>
           <h2>Estrutura</h2>
           {choices.map(([id, label], n) => (
             <div key={id}>
@@ -225,7 +252,7 @@ export function Editor({
             }}
           />
         </main>
-        <aside className={css.inspector} data-ui>
+        <aside className={css.inspector} aria-label="Inspetor" data-ui>
           <label className={css.selector}>
             Estrutura
             <select value={section} onChange={(e) => choose(e.target.value)}>
@@ -270,7 +297,8 @@ export function Editor({
                       <span style={{ background: "var(--pigment-" + v + ")" }}>
                         {p.theme.pigment === v && <Check size={17} />}
                       </span>
-                      {v}
+                      <b>{v}</b>
+                      <small>{tokens.color.raw[v]}</small>
                     </label>
                   ))}
                 </div>
@@ -315,11 +343,17 @@ export function Editor({
                   </button>
                   <button
                     onClick={() => {
-                      const i = { ...item, id: crypto.randomUUID() };
-                      const items = [...p.items];
-                      items.splice(items.indexOf(item) + 1, 0, i);
-                      change((d) => ({ ...d, items }));
-                      choose("item:" + i.id);
+                      const id = crypto.randomUUID();
+                      change((d) => {
+                        const index = d.items.findIndex(
+                          (i) => i.id === item.id,
+                        );
+                        if (index < 0) return d;
+                        const items = [...d.items];
+                        items.splice(index + 1, 0, { ...items[index], id });
+                        return { ...d, items };
+                      });
+                      choose("item:" + id);
                     }}
                   >
                     Duplicar
@@ -337,21 +371,21 @@ export function Editor({
                     {item.hidden ? "Mostrar" : "Ocultar"}
                   </button>
                   <button
-                    onClick={() => {
-                      if (
-                        confirm(
-                          "Excluir “" +
-                            (item.title || "Sem título") +
-                            "”? Esta ação não pode ser desfeita.",
-                        )
-                      ) {
-                        const items = p.items.filter((i) => i.id !== item.id),
-                          next =
-                            items[
-                              Math.min(p.items.indexOf(item), items.length - 1)
-                            ];
-                        change((d) => ({ ...d, items }));
-                        choose(next ? "item:" + next.id : "cover");
+                    onClick={async () => {
+                      if (await confirmDelete(item.title)) {
+                        let next: string | undefined;
+                        change((d) => {
+                          const index = d.items.findIndex(
+                            (i) => i.id === item.id,
+                          );
+                          if (index < 0) return d;
+                          const items = d.items.filter((i) => i.id !== item.id);
+                          next = items[Math.min(index, items.length - 1)]?.id;
+                          return { ...d, items };
+                        });
+                        for (const key of ["date", "externalUrl"])
+                          updateDraft(item.id + ":" + key, "");
+                        choose(next ? "item:" + next : "cover");
                         requestAnimationFrame(() => {
                           const el = document.querySelector<HTMLButtonElement>(
                             "aside button[aria-current=true]",
@@ -405,6 +439,7 @@ export function Editor({
           Texto copiado
         </div>
       )}
+      {deletionDialog}
       <dialog data-ui ref={dialog} className={css.dialog}>
         <h2>Exportar</h2>
         {fallback ? (
@@ -423,13 +458,21 @@ export function Editor({
           </label>
         ) : (
           <>
+            {(mediaPending > 0 || hasDrafts) && (
+              <p>
+                {mediaPending > 0
+                  ? "Aguarde as fotos para exportar a folha."
+                  : "Corrija os campos pendentes para exportar a folha."}
+                {" O backup inclui os dados válidos do projeto."}
+              </p>
+            )}
             {(
               [
                 [
                   Printer,
                   "pdf",
                   "Imprimir ou salvar PDF",
-                  "Abre a impressão do navegador.",
+                  "Na impressão do navegador, escolha Salvar como PDF.",
                 ],
                 [
                   FileCode,
@@ -446,7 +489,11 @@ export function Editor({
                 ],
               ] as const
             ).map(([Icon, id, title, description]) => (
-              <button key={id} onClick={() => void exportAction(id)}>
+              <button
+                key={id}
+                disabled={id !== "backup" && (mediaPending > 0 || hasDrafts)}
+                onClick={() => void exportAction(id)}
+              >
                 <Icon size={20} />
                 <span>
                   {title}

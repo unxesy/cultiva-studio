@@ -13,11 +13,13 @@ function info(data: Uint8Array) {
     return ["image/png", v.getUint32(16), v.getUint32(20)] as const;
   if (tag(0, 4) === "RIFF" && tag(8, 4) === "WEBP") {
     const kind = tag(12, 4);
+    if ((kind === "VP8X" || kind === "VP8 ") && data.length < 30)
+      throw Error("Cabeçalho WebP incompleto.");
     if (kind === "VP8X")
       return [
         "image/webp",
-        1 + (v.getUint32(24, true) & 0xffffff),
-        1 + (v.getUint32(27, true) & 0xffffff),
+        1 + (v.getUint16(24, true) | (data[26] << 16)),
+        1 + (v.getUint16(27, true) | (data[29] << 16)),
       ] as const;
     if (kind === "VP8L") {
       const bits = v.getUint32(21, true);
@@ -38,15 +40,19 @@ function info(data: Uint8Array) {
     let i = 2;
     while (i + 9 < data.length && data[i] === 255) {
       while (data[i] === 255) i++;
+      if (i + 3 > data.length) throw Error("Cabeçalho JPEG incompleto.");
       const marker = data[i++];
+      const length = v.getUint16(i);
+      if (length < 2 || i + length > data.length)
+        throw Error("Segmento JPEG incompleto.");
       if (
         [
           192, 193, 194, 195, 197, 198, 199, 201, 202, 203, 205, 206, 207,
         ].includes(marker)
-      )
+      ) {
+        if (length < 8) throw Error("Dimensões JPEG incompletas.");
         return ["image/jpeg", v.getUint16(i + 5), v.getUint16(i + 3)] as const;
-      const length = v.getUint16(i);
-      if (length < 2) break;
+      }
       i += length;
     }
   }

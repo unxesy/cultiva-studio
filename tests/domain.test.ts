@@ -3,6 +3,8 @@ import { describe, it, expect } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
 import {
   parseProject,
+  validDate,
+  publicNumbers,
   visible,
   day,
   asCopy,
@@ -81,4 +83,50 @@ describe("Contrato de intercâmbio", () => {
     expect(page).toContain("&lt;script&gt;");
     expect(page).toContain("Composto no CULTIVA Studio");
   });
+});
+it("mantém ano inválido fora do contrato e numera pela ordem pública", () => {
+  const p = parseProject(fixture("fixture-agenda-ordenacao.cultiva.json"));
+  expect(validDate("20260-12-12")).toBe(false);
+  expect(validDate("2026-02-29")).toBe(false);
+  expect(validDate("2028-02-29")).toBe(true);
+  expect(publicNumbers(p).get("dia12-09h")).toBe("Nº 01");
+  expect(publicNumbers(p).has("oculta-dia10")).toBe(false);
+});
+it("formata texto por atividade e preserva o contato solto", () => {
+  const p = parseProject(
+    JSON.parse(readFileSync("demos/demo-programacao.cultiva.json", "utf8")),
+  );
+  p.meta.contacts = [{ label: "", value: "contato@example.org" }];
+  const result = plain(p);
+  expect(result.split("\n")[1]).toBe(p.meta.title.toLocaleUpperCase("pt-BR"));
+  expect(result).toContain("14:00–16:30 · " + p.items[0].title);
+  expect(result).toContain("Contato\ncontato@example.org");
+  expect(html(p)).not.toContain("<dt></dt>");
+});
+it("rejeita cabeçalhos truncados com mensagem legível", () => {
+  for (const kind of ["VP8X", "VP8 "]) {
+    const data = Buffer.alloc(28);
+    data.write("RIFF");
+    data.write("WEBP" + kind, 8);
+    expect(() =>
+      dataBlob({
+        id: "x",
+        width: 1,
+        height: 1,
+        mimeType: "image/webp",
+        dataUrl: "data:image/webp;base64," + data.toString("base64"),
+      }),
+    ).toThrow("Cabeçalho WebP incompleto.");
+  }
+  const data = Buffer.alloc(28, 255);
+  data[1] = 216;
+  expect(() =>
+    dataBlob({
+      id: "x",
+      width: 1,
+      height: 1,
+      mimeType: "image/jpeg",
+      dataUrl: "data:image/jpeg;base64," + data.toString("base64"),
+    }),
+  ).toThrow("Cabeçalho JPEG incompleto.");
 });

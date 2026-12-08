@@ -42,7 +42,10 @@ for (const kind of kinds)
       });
       await page.emulateMedia({ media: "screen" });
       await page.getByLabel("Título", { exact: true }).fill("Edição local");
-      await page.locator(".g-doc [tabindex]").first().click();
+      await page
+        .getByRole("button", { name: /^Editar Nº/ })
+        .first()
+        .press("Enter");
       if (kind === "programacao")
         await page.getByLabel(/^Início/).fill("09:15");
       await saved(page);
@@ -110,7 +113,7 @@ for (const kind of kinds)
       await page.getByRole("button", { name: "Copiar texto" }).click();
       const txt = await page.locator("dialog textarea").inputValue();
       expect(txt.startsWith("Exemplo · demonstração")).toBe(true);
-      expect(txt).toContain("Edição local");
+      expect(txt).toContain("EDIÇÃO LOCAL");
       for (const i of orig.items.filter((i: { hidden: boolean }) => i.hidden))
         expect(txt).not.toContain(i.title);
       expect(errors).toEqual([]);
@@ -141,8 +144,8 @@ for (const kind of kinds)
     await expect(
       page.getByRole("button", { name: "Mostrar", exact: true }),
     ).toBeVisible();
-    page.once("dialog", (d) => d.accept());
     await page.getByRole("button", { name: "Excluir", exact: true }).click();
+    await page.getByRole("button", { name: "Confirmar exclusão" }).click();
     await saved(page);
     for (const w of [320, 390]) {
       await page.setViewportSize({ width: w, height: 800 });

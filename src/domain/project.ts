@@ -20,6 +20,9 @@ const defaults = {
   portfolio: "ocre",
 } as const;
 export const limit = 30 * 1024 * 1024;
+export const demoLabel = "Exemplo · demonstração";
+const date = z.string().date("Data inválida").or(z.literal(""));
+export const validDate = (value: string) => date.safeParse(value).success;
 export function safeUrl(value: string) {
   try {
     return (
@@ -59,7 +62,7 @@ const item = z.object({
       "O link deve começar com http:// ou https://",
     )
     .optional(),
-  date: z.string().date("Data inválida").or(z.literal("")).optional(),
+  date: date.optional(),
   startTime: time,
   endTime: time,
   admission: optional,
@@ -191,6 +194,24 @@ export function day(date: string) {
     d.toLocaleDateString("pt-BR", { weekday: "long" }),
     d.toLocaleDateString("pt-BR", { day: "numeric", month: "long" }),
   ];
+}
+export function publicNumbers(p: Project) {
+  return new Map(
+    visible(p).map((item, index) => [
+      item.id,
+      "Nº " + String(index + 1).padStart(2, "0"),
+    ]),
+  );
+}
+export function agendaDays(items: Item[]) {
+  const groups = new Map<string, Item[]>();
+  for (const item of items) {
+    const date = item.date || "";
+    const group = groups.get(date);
+    if (group) group.push(item);
+    else groups.set(date, [item]);
+  }
+  return groups;
 }
 export function publicProject(p: Project): Project {
   function clean<T extends object>(row: T): T {

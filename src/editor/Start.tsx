@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Plus } from "lucide-react";
 import logo from "../assets/brand/lockup.svg";
 import {
@@ -11,6 +11,7 @@ import {
 } from "../domain/project";
 import { list, load, remove } from "../storage/store";
 import { backup } from "../export/download";
+import { useDeleteDialog } from "./DeleteDialog";
 import css from "./Studio.module.css";
 const descriptions = {
   programacao: "Reúna dias, horários e locais das atividades.",
@@ -18,16 +19,20 @@ const descriptions = {
   portfolio: "Conte sua trajetória por meio dos seus trabalhos.",
 };
 export function Start({
+  busy,
   open,
   demo,
   importer,
   error,
 }: {
+  busy: boolean;
   open: (p: Project, existing?: boolean) => void;
   demo: (kind: Kind) => void;
   importer: () => void;
   error: (s: string) => void;
 }) {
+  const { confirmDelete, deletionDialog } = useDeleteDialog();
+  const acting = useRef(false);
   const [rows, setRows] = useState<Awaited<ReturnType<typeof list>>>([]);
   useEffect(() => {
     list()
@@ -35,7 +40,8 @@ export function Start({
       .catch(() => error("A biblioteca local está indisponível."));
   }, [error]);
   return (
-    <main className={css.home}>
+    <main className={css.home} inert={busy}>
+      {deletionDialog}
       <header>
         <img src={logo} height="56" alt="CULTIVA Studio" />
       </header>
@@ -97,15 +103,11 @@ export function Start({
               <button
                 key={action}
                 onClick={async () => {
+                  if (acting.current) return;
+                  acting.current = true;
                   try {
                     if (action === "Excluir") {
-                      if (
-                        confirm(
-                          "Excluir “" +
-                            (r.title || "Sem título") +
-                            "”? Esta ação não pode ser desfeita.",
-                        )
-                      ) {
+                      if (await confirmDelete(r.title)) {
                         await remove(r.id);
                         setRows(await list());
                         document
@@ -123,6 +125,8 @@ export function Start({
                       );
                   } catch (e) {
                     error((e as Error).message);
+                  } finally {
+                    acting.current = false;
                   }
                 }}
               >
