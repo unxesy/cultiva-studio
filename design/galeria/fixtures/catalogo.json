@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "id": "demo-catalogo-01",
+  "kind": "catalogo",
+  "meta": {
+    "title": "Sulcos e superfícies",
+    "initiative": "Acervo de Exemplo",
+    "subtitle": "Gravuras e pinturas de uma coleção fictícia, criada para demonstrar o Studio.",
+    "introduction": "Este catálogo é um exemplo. As obras, a coleção e a autoria são fictícias e servem para mostrar como o Studio organiza imagem, ficha técnica e texto curatorial.\n\nTroque qualquer informação pela da sua iniciativa: a composição acompanha.",
+    "period": "2025–2026",
+    "contacts": [
+      {
+        "label": "E-mail",
+        "value": "contato@example.org"
+      },
+      {
+        "label": "Instagram",
+        "value": "@acervodeexemplo"
+      }
+    ],
+    "credits": "Curadoria e textos: equipe do Acervo de Exemplo (fictícia).\nImagens: geradas para demonstração.",
+    "coverAssetId": "img-campo",
+    "coverAlt": "Linhas pretas horizontais e paralelas que se dobram nas pontas, como sulcos de arado, com um círculo vermelho à direita do centro.",
+    "coverCredit": "Imagem de demonstração gerada para o CULTIVA Studio.",
+    "coverFit": "contain"
+  },
+  "theme": {
+    "style": "galeria",
+    "pigment": "anil"
+  },
+  "items": [
+    {
+      "id": "obra-01",
+      "title": "Campo arado I",
+      "hidden": false,
+      "author": "Coletivo Exemplo",
+      "year": "2025",
+      "technique": "Xilogravura sobre papel",
+      "dimensions": "30 × 40 cm",
+      "category": "Gravura",
+      "assetId": "img-campo",
+      "alt": "Linhas pretas horizontais e paralelas que se dobram nas pontas, como sulcos de arado, com um círculo vermelho à direita do centro.",
+      "credit": "Imagem de demonstração gerada para o CULTIVA Studio.",
+      "description": "A série parte do desenho que o arado deixa no chão. Cada linha termina numa volta, e a volta começa a linha seguinte."
+    },
+    {
+      "id": "obra-02",
+      "title": "Curva de nível",
+      "hidden": false,
+      "author": "Coletivo Exemplo",
+      "year": "2026",
+      "technique": "Acrílica sobre tela",
+      "dimensions": "120 × 150 cm",
+      "category": "Pintura",
+      "assetId": "img-curva",
+      "alt": "Retângulos arredondados concêntricos alternando azul-anil e creme, com um pequeno ponto ocre no centro.",
+      "credit": "Imagem de demonstração gerada para o CULTIVA Studio."
+    },
+    {
+      "id": "obra-03",
+      "title": "Semente",
+      "hidden": false,
+      "author": "Coletivo Exemplo",
+      "year": "2026",
+      "technique": "Monotipia",
+      "category": "Gravura",
+      "assetId": "img-semente",
+      "alt": "Círculos sobrepostos em tons de vermelho-alaranjado, borrados, com um ponto escuro no centro.",
+      "credit": "Imagem de demonstração gerada para o CULTIVA Studio."
+    },
+    {
+      "id": "obra-04",
+      "title": "Margem (estudo sem imagem)",
+      "hidden": false,
+      "author": "Coletivo Exemplo",
+      "year": "2026",
+      "technique": "Grafite sobre papel",
+      "description": "Item sem fotografia, mantido no exemplo para mostrar como a ficha aparece quando a imagem ainda não foi enviada."
+    },
+    {
+      "id": "obra-05",
+      "title": "Rascunho oculto",
+      "hidden": true,
+      "author": "Coletivo Exemplo"
+    }
+  ],
+  "assets": [
+    {
+      "id": "img-campo",
+      "mimeType": "image/jpeg",
+      "width": 1600,
+      "height": 1200,
+      "file": "img/campo-arado.jpg"
+    },
+    {
+      "id": "img-curva",
+      "mimeType": "image/jpeg",
+      "width": 1200,
+      "height": 1500,
+      "file": "img/curva-de-nivel.jpg"
+    },
+    {
+      "id": "img-semente",
+      "mimeType": "image/jpeg",
+      "width": 1400,
+      "height": 1400,
+      "file": "img/semente.jpg"
+    }
+  ],
+  "createdAt": "2026-12-08T12:00:00-03:00",
+  "updatedAt": "2026-12-08T12:00:00-03:00",
+  "isDemo": true
+}

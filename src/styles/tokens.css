@@ -1,0 +1,140 @@
+/*
+ * CULTIVA Studio · Tokens de design — Prelo & Sulco
+ * Fonte da verdade: design/tokens.json (mantido por Claire).
+ * Altere os dois juntos. Componentes usam apenas os aliases semânticos (--c-*),
+ * nunca os valores brutos (--raw-*).
+ */
+
+:root {
+  /* ---------- Cores brutas ---------- */
+  --raw-papel: #f3eee4;
+  --raw-mesa: #e8e0d1;
+  --raw-prova: #fbf8f2;
+  --raw-fio: #d6ccba;
+  --raw-contorno: #7d766b;
+  --raw-grafite: #5e5850;
+  --raw-tinta: #1d1a17;
+  --raw-urucum: #b5432a;
+  --raw-urucum-hover: #9c3923;
+  --raw-urucum-ativo: #86301d;
+  --raw-urucum-claro: #d9603f; /* somente a semente sobre fundo escuro */
+  --raw-anil: #2e3d6b;
+  --raw-ocre: #7e5a12;
+  --raw-musgo: #43573a;
+  --raw-branco: #ffffff;
+  --raw-erro: #9a2b22;
+  --raw-erro-fundo: #f6e1dc;
+  --raw-ok-fundo: #e3eadb;
+  --raw-aviso-fundo: #f3e3bf;
+
+  /* ---------- Aliases semânticos: interface ---------- */
+  --c-bg: var(--raw-papel);              /* fundo do editor */
+  --c-surface: var(--raw-papel);         /* painéis */
+  --c-table: var(--raw-mesa);            /* área ao redor da folha */
+  --c-sheet: var(--raw-prova);           /* folha na tela */
+  --c-text: var(--raw-tinta);            /* 14.98:1 sobre papel */
+  --c-text-muted: var(--raw-grafite);    /* 6.08:1 papel · 5.36:1 mesa */
+  --c-rule: var(--raw-fio);              /* SÓ decoração: 1.38:1 */
+  --c-border-control: var(--raw-contorno); /* bordas que identificam controles: 3.88 papel · 3.42 mesa */
+  --c-selected-bg: var(--raw-mesa);
+  --c-action: var(--raw-urucum);
+  --c-action-hover: var(--raw-urucum-hover);
+  --c-action-active: var(--raw-urucum-ativo);
+  --c-on-action: var(--raw-branco);      /* 5.52:1 sobre urucum */
+  --c-focus: var(--raw-tinta);
+  --c-focus-halo: var(--raw-papel);
+  --c-danger: var(--raw-erro);           /* 6.62:1 papel · branco sobre erro 7.66:1 */
+  --c-danger-bg: var(--raw-erro-fundo);
+  --c-success-bg: var(--raw-ok-fundo);   /* texto em musgo: 6.41:1 */
+  --c-success-text: var(--raw-musgo);
+  --c-notice-bg: var(--raw-aviso-fundo); /* faixa de demonstração; texto em tinta */
+
+  /* ---------- Pigmentos (theme.pigment) ---------- */
+  --pigment-anil: var(--raw-anil);
+  --pigment-ocre: var(--raw-ocre);
+  --pigment-musgo: var(--raw-musgo);
+  --pigment-tinta: var(--raw-tinta);
+  /* --pigment é definido no elemento raiz da folha: style="--pigment: var(--pigment-anil)" */
+  --pigment: var(--pigment-tinta);
+
+  /* ---------- Tipografia ---------- */
+  --font-display: "Fraunces Variable", "Fraunces", Georgia, "Times New Roman", serif;
+  --font-ui: "Geist Variable", "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --fvs-display: "SOFT" 100, "WONK" 0;   /* opsz automático (font-optical-sizing: auto) */
+  --fvs-title: "SOFT" 50, "WONK" 0;
+
+  /* Interface (rem = 16px) */
+  --fs-ui-xs: 0.75rem;   /* 12 · metadados mono */
+  --fs-ui-sm: 0.8125rem; /* 13 · rótulos, ajuda */
+  --fs-ui-md: 0.9375rem; /* 15 · padrão dos controles */
+  --fs-ui-lg: 1.0625rem; /* 17 · título do projeto na barra */
+  --fs-ui-xl: 1.375rem;  /* 22 · títulos de tela */
+  --fs-ui-2xl: 2rem;     /* 32 · tela de entrada */
+
+  --lh-tight: 1.1;
+  --lh-snug: 1.3;
+  --lh-body: 1.5;
+
+  --tracking-meta: 0.14em; /* mono em caixa-alta */
+  --tracking-display: -0.03em;
+
+  /* ---------- Espaço (base 4) ---------- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+  --sp-16: 64px;
+
+  /* ---------- Forma ---------- */
+  --radius-xs: 2px;
+  --radius-sm: 4px;   /* campos, itens de lista */
+  --radius-md: 6px;   /* botões, controles segmentados */
+  --radius-full: 999px;
+  --border-hair: 1px;
+  --border-control: 1px;
+  --focus-width: 2px;
+  --focus-offset: 2px;
+  --target-min: 44px; /* alvo de toque mínimo */
+  --control-h: 44px;
+  --control-h-compact: 36px; /* só em desktop, ponteiro fino */
+
+  --shadow-sheet: 0 1px 2px rgb(29 26 23 / 0.08), 0 12px 32px rgb(29 26 23 / 0.1);
+  --shadow-pop: 0 2px 6px rgb(29 26 23 / 0.12), 0 16px 40px rgb(29 26 23 / 0.16);
+
+  /* ---------- Movimento ---------- */
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* ---------- Layout ---------- */
+  --panel-left: 280px;
+  --panel-right: 320px;
+  --appbar-h: 60px;
+  --sheet-max: 720px; /* largura máxima da folha na prova de tela */
+
+  --z-appbar: 10;
+  --z-sheet-selection: 5;
+  --z-popover: 40;
+  --z-dialog: 50;
+  --z-toast: 60;
+}
+
+/* Breakpoints (use nos módulos; CSS custom properties não funcionam em @media):
+ *   mobile  < 768px   → abas Editar / Visualizar
+ *   tablet  768–1199  → seletor de item + prova + inspetor
+ *   desktop ≥ 1200    → estrutura | prova | inspetor
+ */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+  }
+}

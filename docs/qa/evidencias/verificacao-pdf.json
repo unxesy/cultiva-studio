@@ -1,0 +1,182 @@
+[
+  {
+    "arquivo": "catalogo-chrome.pdf",
+    "navegador": "chrome",
+    "paginas": 6,
+    "verificacoes": {
+      "A4": true,
+      "texto_em_todas_as_paginas": true,
+      "titulo": true,
+      "todos_os_itens_visiveis": true,
+      "ocultos_ausentes": true,
+      "selo_conforme_documento": true,
+      "controles_ausentes": true,
+      "colofao": true
+    }
+  },
+  {
+    "arquivo": "catalogo-firefox.pdf",
+    "navegador": "firefox",
+    "paginas": 6,
+    "verificacoes": {
+      "A4": true,
+      "texto_em_todas_as_paginas": true,
+      "titulo": true,
+      "todos_os_itens_visiveis": true,
+      "ocultos_ausentes": true,
+      "selo_conforme_documento": true,
+      "controles_ausentes": true,
+      "colofao": true
+    }
+  },
+  {
+    "arquivo": "catalogo-msedge.pdf",
+    "navegador": "msedge",
+    "paginas": 6,
+    "verificacoes": {
+      "A4": true,
+      "texto_em_todas_as_paginas": true,
+      "titulo": true,
+      "todos_os_itens_visiveis": true,
+      "ocultos_ausentes": true,
+      "selo_conforme_documento": true,
+      "controles_ausentes": true,
+      "colofao": true
+    }
+  },
+  {
+    "arquivo": "estresse-chrome.pdf",
+    "navegador": "chrome",
+    "paginas": 4,
+    "verificacoes": {
+      "A4": true,
+      "texto_em_todas_as_paginas": true,
+      "titulo": true,
+      "todos_os_itens_visiveis": true,
+      "ocultos_ausentes": true,
+      "selo_conforme_documento": true,
+      "controles_ausentes": true,
+      "colofao": true
+    }
+  },
+  {
+    "arquivo": "estresse-firefox.pdf",
+    "navegador": "firefox",
+    "paginas": 4,
+    "verificacoes": {
+      "A4": true,
+      "texto_em_todas_as_paginas": true,
+      "titulo": true,
+      "todos_os_itens_visiveis": true,
+      "ocultos_ausentes": true,
+      "selo_conforme_documento": true,
+      "controles_ausentes": true,
+      "colofao": true
+    }
+  },
+  {
+    "arquivo": "estresse-msedge.pdf",
+    "navegador": "msedge",
+    "paginas": 4,
+    "verificacoes": {
+      "A4": true,
+      "texto_em_todas_as_paginas": true,
+      "titulo": true,
+      "todos_os_itens_visiveis": true,
+      "ocultos_ausentes": true,
+      "selo_conforme_documento": true,
+      "controles_ausentes": true,
+      "colofao": true
+    }
+  },
+  {
+    "arquivo": "portfolio-chrome.pdf",
+    "navegador": "chrome",
+    "paginas": 4,
+    "verificacoes": {
+      "A4": true,
+      "texto_em_todas_as_paginas": true,
+      "titulo": true,
+      "todos_os_itens_visiveis": true,
+      "ocultos_ausentes": true,
+      "selo_conforme_documento": true,
+      "controles_ausentes": true,
+      "colofao": true
+    }
+  },
+  {
+    "arquivo": "portfolio-firefox.pdf",
+    "navegador": "firefox",
+    "paginas": 4,
+    "verificacoes": {
+      "A4": true,
+      "texto_em_todas_as_paginas": true,
+      "titulo": true,
+      "todos_os_itens_visiveis": true,
+      "ocultos_ausentes": true,
+      "selo_conforme_documento": true,
+      "controles_ausentes": true,
+      "colofao": true
+    }
+  },
+  {
+    "arquivo": "portfolio-msedge.pdf",
+    "navegador": "msedge",
+    "paginas": 4,
+    "verificacoes": {
+      "A4": true,
+      "texto_em_todas_as_paginas": true,
+      "titulo": true,
+      "todos_os_itens_visiveis": true,
+      "ocultos_ausentes": true,
+      "selo_conforme_documento": true,
+      "controles_ausentes": true,
+      "colofao": true
+    }
+  },
+  {
+    "arquivo": "programacao-chrome.pdf",
+    "navegador": "chrome",
+    "paginas": 5,
+    "verificacoes": {
+      "A4": true,
+      "texto_em_todas_as_paginas": true,
+      "titulo": true,
+      "todos_os_itens_visiveis": true,
+      "ocultos_ausentes": true,
+      "selo_conforme_documento": true,
+      "controles_ausentes": true,
+      "colofao": true
+    }
+  },
+  {
+    "arquivo": "programacao-firefox.pdf",
+    "navegador": "firefox",
+    "paginas": 5,
+    "verificacoes": {
+      "A4": true,
+      "texto_em_todas_as_paginas": true,
+      "titulo": true,
+      "todos_os_itens_visiveis": true,
+      "ocultos_ausentes": true,
+      "selo_conforme_documento": true,
+      "controles_ausentes": true,
+      "colofao": true
+    }
+  },
+  {
+    "arquivo": "programacao-msedge.pdf",
+    "navegador": "msedge",
+    "paginas": 5,
+    "verificacoes": {
+      "A4": true,
+      "texto_em_todas_as_paginas": true,
+      "titulo": true,
+      "todos_os_itens_visiveis": true,
+      "ocultos_ausentes": true,
+      "selo_conforme_documento": true,
+      "controles_ausentes": true,
+      "colofao": true
+    }
+  }
+]

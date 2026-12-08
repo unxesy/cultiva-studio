@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "inv-asset-ausente",
+  "kind": "catalogo",
+  "meta": {
+    "title": "Imagem ausente",
+    "initiative": "Teste Inválido"
+  },
+  "theme": {
+    "style": "galeria",
+    "pigment": "anil"
+  },
+  "items": [
+    {
+      "id": "item-01",
+      "title": "Obra com assetId inexistente",
+      "hidden": false,
+      "assetId": "asset-que-nao-existe"
+    }
+  ],
+  "assets": [],
+  "createdAt": "2026-12-08T18:00:00-03:00",
+  "updatedAt": "2026-12-08T18:00:00-03:00"
+}

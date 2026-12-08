@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "id": "demo-portfolio-01",
+  "kind": "portfolio",
+  "meta": {
+    "title": "Ana Exemplo",
+    "initiative": "Portfólio de demonstração",
+    "subtitle": "Artista visual e educadora. Murais, cartazes e oficinas em espaços comunitários.",
+    "introduction": "Pessoa fictícia, criada para mostrar o portfólio do Studio. Aqui entra a apresentação escrita por quem assina: o que faz, com quem e por quê.",
+    "period": "2023–2026",
+    "contacts": [
+      {
+        "label": "E-mail",
+        "value": "ana@example.org"
+      },
+      {
+        "label": "Site",
+        "value": "example.org/ana"
+      }
+    ],
+    "credits": "Fotos: imagens geradas para demonstração."
+  },
+  "theme": {
+    "style": "galeria",
+    "pigment": "ocre"
+  },
+  "items": [
+    {
+      "id": "trab-01",
+      "title": "Mural da praça",
+      "hidden": false,
+      "role": "Concepção e pintura, com moradores do bairro",
+      "period": "2025",
+      "venue": "Praça de exemplo",
+      "highlight": "Doze pessoas do bairro pintaram junto o muro de 18 metros ao longo de três fins de semana.",
+      "description": "O desenho partiu de conversas com quem usa a praça todos os dias.",
+      "assetId": "img-mural",
+      "alt": "Faixa verde-musgo na parte de baixo e semicírculos coloridos acima, como figuras estilizadas.",
+      "credit": "Imagem de demonstração gerada para o CULTIVA Studio."
+    },
+    {
+      "id": "trab-02",
+      "title": "Cartazes para o sarau mensal",
+      "hidden": false,
+      "role": "Direção de arte",
+      "period": "2024–2026",
+      "venue": "Centro cultural de exemplo",
+      "highlight": "Uma identidade simples que a própria equipe do sarau atualiza a cada edição.",
+      "assetId": "img-cartaz",
+      "alt": "Cartaz claro com barras horizontais pretas de larguras diferentes e uma barra vermelha.",
+      "credit": "Imagem de demonstração gerada para o CULTIVA Studio.",
+      "externalUrl": "https://example.org/sarau"
+    },
+    {
+      "id": "trab-03",
+      "title": "Oficina de lambe-lambe",
+      "hidden": false,
+      "role": "Educadora",
+      "period": "2023",
+      "venue": "Biblioteca comunitária de exemplo",
+      "description": "Trabalho sem imagem, para mostrar a ficha quando não há fotografia."
+    }
+  ],
+  "assets": [
+    {
+      "id": "img-mural",
+      "mimeType": "image/jpeg",
+      "width": 1600,
+      "height": 1000,
+      "file": "img/mural.jpg"
+    },
+    {
+      "id": "img-cartaz",
+      "mimeType": "image/jpeg",
+      "width": 1100,
+      "height": 1500,
+      "file": "img/cartaz.jpg"
+    }
+  ],
+  "createdAt": "2026-12-08T12:00:00-03:00",
+  "updatedAt": "2026-12-08T12:00:00-03:00",
+  "isDemo": true
+}

@@ -1,0 +1,384 @@
+/*
+ * CULTIVA Studio · Estilo Galeria (v1)
+ * Composição editorial das três modalidades. Mantido por Claire.
+ *
+ * Usado por: render/ (prova na tela), export/html (embutido inline) e impressão (PDF).
+ * Depende de: src/styles/tokens.css. Não depende de base.css nem do editor.
+ * Estrutura de DOM: docs/design/GALERIA.md. Referência visual: design/galeria/reference/.
+ *
+ * Regras:
+ * - O pigmento entra por --pigment no .g-doc. Nada mais muda de cor por modalidade.
+ * - Nenhuma altura fixa em bloco com texto: título longo e data extensa crescem para baixo.
+ * - Fundos são opcionais: com "imprimir fundos" desligado, a leitura não muda.
+ */
+
+.g-doc {
+  --g-pad-x: clamp(20px, 6vw, 64px);
+  --g-pad-y: clamp(28px, 6vw, 64px);
+  --g-gap: clamp(20px, 3.5vw, 32px);
+  --g-measure: 62ch;
+
+  max-width: var(--sheet-max, 720px);
+  margin: 0 auto;
+  padding: var(--g-pad-y) var(--g-pad-x);
+  background: var(--raw-prova, #fbf8f2);
+  color: var(--raw-tinta, #1d1a17);
+  font-family: var(--font-ui, system-ui, sans-serif);
+  font-size: 1rem;
+  line-height: 1.55;
+  font-optical-sizing: auto;
+  overflow-wrap: break-word;
+}
+
+.g-doc--catalogo { --pigment: var(--pigment-anil, #2e3d6b); }
+.g-doc--portfolio { --pigment: var(--pigment-ocre, #7e5a12); }
+.g-doc--programacao { --pigment: var(--pigment-musgo, #43573a); }
+.g-doc[data-pigment="anil"] { --pigment: var(--pigment-anil, #2e3d6b); }
+.g-doc[data-pigment="ocre"] { --pigment: var(--pigment-ocre, #7e5a12); }
+.g-doc[data-pigment="musgo"] { --pigment: var(--pigment-musgo, #43573a); }
+.g-doc[data-pigment="tinta"] { --pigment: var(--pigment-tinta, #1d1a17); }
+
+.g-doc * { box-sizing: border-box; }
+.g-doc h1, .g-doc h2, .g-doc h3, .g-doc p, .g-doc figure, .g-doc dl, .g-doc dd, .g-doc ul { margin: 0; }
+.g-doc ul { padding: 0; list-style: none; }
+.g-doc a { color: var(--pigment); text-underline-offset: 0.18em; }
+
+/* ---------- Primitivos ---------- */
+
+.g-meta {
+  font-family: var(--font-mono, ui-monospace, Menlo, monospace);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--raw-grafite, #5e5850);
+}
+.g-meta--pigment { color: var(--pigment); }
+
+.g-num {
+  font-family: var(--font-mono, ui-monospace, Menlo, monospace);
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  color: var(--pigment);
+  white-space: nowrap;
+}
+
+/* Fio com dobra */
+.g-fio {
+  position: relative;
+  height: 9px;
+  color: var(--pigment);
+}
+.g-fio::before,
+.g-fio::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  border-top: 1px solid currentColor;
+}
+.g-fio::before { left: 0; right: 8px; }
+.g-fio::after {
+  right: 0;
+  width: 8px;
+  height: 8px;
+  border-right: 1px solid currentColor;
+  border-top-right-radius: 8px;
+}
+.g-fio--tinta { color: var(--raw-tinta, #1d1a17); }
+
+/* Imagem: reprodução inteira, nunca recortada (exceto na capa, quando autorizado) */
+.g-figure { display: flex; flex-direction: column; gap: 8px; }
+.g-figure__frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--raw-mesa, #e8e0d1);
+  padding: clamp(12px, 3vw, 24px);
+}
+.g-figure__frame img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(70vh, 640px);
+  object-fit: contain;
+}
+.g-figure__credit {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--raw-grafite, #5e5850);
+}
+/* Sem foto: nenhum quadro vazio na saída. O render simplesmente omite .g-figure.
+   A prova do editor (não a exportação) pode mostrar .g-figure--missing. */
+.g-figure--missing .g-figure__frame {
+  aspect-ratio: 4 / 3;
+  border: 1px dashed var(--raw-contorno, #7d766b);
+  background: transparent;
+  color: var(--raw-grafite, #5e5850);
+  font-size: 0.8125rem;
+}
+
+/* Marcação de demonstração (obrigatória nos exemplos) */
+.g-demo-flag {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-family: var(--font-mono, ui-monospace, Menlo, monospace);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--raw-tinta, #1d1a17);
+}
+
+/* ---------- Capa (comum às três modalidades) ---------- */
+
+.g-cover {
+  display: flex;
+  flex-direction: column;
+  gap: var(--g-gap);
+  padding-bottom: var(--g-gap);
+}
+.g-cover__kicker {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+}
+.g-cover__media { margin: 0; }
+.g-cover__media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--raw-mesa, #e8e0d1);
+}
+.g-cover__media--whole img { aspect-ratio: auto; object-fit: contain; max-height: 70vh; }
+.g-cover__title {
+  font-family: var(--font-display, Georgia, "Times New Roman", serif);
+  font-weight: 540;
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+  font-size: clamp(2.5rem, 8vw, 4.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.g-doc--portfolio .g-cover__title { font-style: italic; font-weight: 480; }
+/* Capa sem imagem: o título assume o espaço */
+.g-cover--typographic .g-cover__title { font-size: clamp(3rem, 11vw, 5.5rem); padding-top: clamp(24px, 8vw, 96px); }
+.g-cover__subtitle {
+  font-family: var(--font-display, Georgia, "Times New Roman", serif);
+  font-variation-settings: "SOFT" 50, "WONK" 0;
+  font-size: clamp(1.125rem, 2.6vw, 1.375rem);
+  line-height: 1.35;
+  color: var(--raw-grafite, #5e5850);
+  max-width: var(--g-measure);
+}
+.g-cover__byline { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+
+.g-intro {
+  padding: var(--g-gap) 0;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  max-width: var(--g-measure);
+  white-space: pre-line;
+}
+
+.g-section-label { padding: var(--g-gap) 0 12px; }
+
+/* ---------- Catálogo ---------- */
+
+.g-works { display: flex; flex-direction: column; gap: clamp(40px, 7vw, 64px); padding-top: 8px; }
+.g-work { display: flex; flex-direction: column; gap: 16px; }
+.g-work__head { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; row-gap: 4px; align-items: baseline; }
+.g-work__title {
+  font-family: var(--font-display, Georgia, "Times New Roman", serif);
+  font-weight: 520;
+  font-variation-settings: "SOFT" 50, "WONK" 0;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+.g-work__author { grid-column: 2; font-size: 1rem; color: var(--raw-grafite, #5e5850); }
+.g-ficha {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 20px;
+  padding: 12px 0;
+  border-top: 1px solid var(--raw-fio, #d6ccba);
+  border-bottom: 1px solid var(--raw-fio, #d6ccba);
+  font-size: 0.9375rem;
+}
+.g-ficha dt {
+  font-family: var(--font-mono, ui-monospace, Menlo, monospace);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--raw-grafite, #5e5850);
+  padding-top: 0.2em;
+}
+.g-work__text { max-width: var(--g-measure); white-space: pre-line; }
+
+/* ---------- Portfólio ---------- */
+
+.g-projects { display: flex; flex-direction: column; }
+.g-project {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: clamp(28px, 5vw, 40px) 0;
+  border-top: 1px solid var(--raw-fio, #d6ccba);
+}
+.g-project__head { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; align-items: baseline; }
+.g-project__title {
+  font-family: var(--font-display, Georgia, "Times New Roman", serif);
+  font-weight: 520;
+  font-variation-settings: "SOFT" 50, "WONK" 0;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+.g-project__role { font-weight: 500; }
+.g-project__where { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.g-project__highlight {
+  font-family: var(--font-display, Georgia, "Times New Roman", serif);
+  font-style: italic;
+  font-variation-settings: "SOFT" 50, "WONK" 0;
+  font-size: 1.1875rem;
+  line-height: 1.4;
+  max-width: var(--g-measure);
+}
+.g-project__text { max-width: var(--g-measure); white-space: pre-line; }
+
+/* ---------- Programação ---------- */
+
+.g-days { display: flex; flex-direction: column; gap: clamp(32px, 6vw, 48px); padding-top: 8px; }
+.g-day { display: flex; flex-direction: column; }
+.g-day__label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--pigment);
+  font-family: var(--font-display, Georgia, "Times New Roman", serif);
+  font-weight: 540;
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+  font-size: clamp(1.5rem, 4.5vw, 2.125rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.g-day__label .g-meta { font-weight: 400; letter-spacing: 0.14em; }
+.g-day--tbc .g-day__label { border-bottom-style: dashed; }
+
+.g-event {
+  display: grid;
+  grid-template-columns: minmax(5.5rem, max-content) 1fr;
+  column-gap: clamp(16px, 4vw, 32px);
+  row-gap: 6px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--raw-fio, #d6ccba);
+}
+.g-event__time {
+  font-family: var(--font-mono, ui-monospace, Menlo, monospace);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  color: var(--pigment);
+  font-weight: 500;
+}
+.g-event__time span { display: block; color: var(--raw-grafite, #5e5850); font-weight: 400; }
+.g-event__body { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.g-event__title {
+  font-family: var(--font-display, Georgia, "Times New Roman", serif);
+  font-weight: 520;
+  font-variation-settings: "SOFT" 50, "WONK" 0;
+  font-size: 1.375rem;
+  line-height: 1.15;
+}
+.g-event__where { font-weight: 500; }
+.g-event__facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 2px 12px;
+  font-size: 0.9375rem;
+}
+.g-event__facts dt {
+  font-family: var(--font-mono, ui-monospace, Menlo, monospace);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--raw-grafite, #5e5850);
+  padding-top: 0.2em;
+}
+.g-event__text { white-space: pre-line; color: var(--raw-tinta, #1d1a17); }
+
+/* Tela estreita: horário passa para cima do título */
+@media (max-width: 480px) {
+  .g-event { grid-template-columns: 1fr; }
+  .g-event__time { display: flex; gap: 8px; }
+  .g-event__time span { display: inline; }
+}
+
+/* ---------- Fechamento (comum) ---------- */
+
+.g-closing {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--g-gap);
+  margin-top: clamp(40px, 8vw, 72px);
+  padding-top: var(--g-gap);
+  border-top: 1px solid var(--raw-tinta, #1d1a17);
+}
+.g-closing h2 { margin-bottom: 10px; }
+.g-closing dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; font-size: 0.9375rem; }
+.g-closing dt { color: var(--raw-grafite, #5e5850); }
+.g-closing p { white-space: pre-line; font-size: 0.9375rem; }
+
+.g-colophon { margin-top: var(--g-gap); }
+
+/* ---------- Impressão / PDF (A4) ---------- */
+
+@page {
+  size: A4;
+  margin: 18mm 16mm 20mm;
+}
+
+@media print {
+  html, body { background: #fff !important; }
+  .g-doc {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    font-size: 10.5pt;
+    line-height: 1.5;
+    -webkit-print-color-adjust: economy;
+    print-color-adjust: economy;
+  }
+  .g-cover { min-height: 255mm; break-after: page; justify-content: flex-start; }
+  .g-cover__media img { max-height: 120mm; aspect-ratio: auto; object-fit: contain; width: auto; max-width: 100%; }
+  .g-cover--typographic .g-cover__title { padding-top: 40mm; }
+  .g-cover__title { font-size: 40pt; }
+  .g-intro { font-size: 11.5pt; padding-top: 0; }
+
+  .g-figure { break-inside: avoid; }
+  .g-figure__frame { background: none; padding: 0; justify-content: flex-start; }
+  .g-figure__frame img { max-height: 150mm; }
+  .g-work__head, .g-project__head, .g-day__label { break-after: avoid; break-inside: avoid; }
+  .g-ficha, .g-event, .g-project__where { break-inside: avoid; }
+  .g-work { break-inside: auto; }
+  .g-works { gap: 14mm; }
+  .g-work__title, .g-project__title { font-size: 20pt; }
+  .g-day__label { font-size: 18pt; }
+  .g-event__title { font-size: 13pt; }
+  .g-closing { break-inside: avoid; margin-top: 10mm; }
+  /* Programação: material de consulta rápida. Sem página de capa isolada. */
+  .g-doc--programacao .g-cover { min-height: 0; break-after: auto; padding-bottom: 6mm; }
+  .g-doc--programacao.g-doc .g-cover--typographic .g-cover__title { padding-top: 0; font-size: 32pt; }
+  .g-doc--programacao .g-intro { padding-bottom: 4mm; }
+  .g-doc a { color: inherit; text-decoration: none; }
+  .g-doc a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; color: #5e5850; overflow-wrap: anywhere; }
+
+  /* Qualquer interface que vaze para a folha */
+  [data-ui], .no-print { display: none !important; }
+}

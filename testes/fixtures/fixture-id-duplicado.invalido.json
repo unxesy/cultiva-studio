@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "inv-id-duplicado",
+  "kind": "catalogo",
+  "meta": {
+    "title": "IDs duplicados",
+    "initiative": "Teste Inválido"
+  },
+  "theme": {
+    "style": "galeria",
+    "pigment": "anil"
+  },
+  "items": [
+    {
+      "id": "dup-01",
+      "title": "Obra A",
+      "hidden": false
+    },
+    {
+      "id": "dup-01",
+      "title": "Obra B (ID repetido)",
+      "hidden": false
+    }
+  ],
+  "assets": [],
+  "createdAt": "2026-12-08T18:00:00-03:00",
+  "updatedAt": "2026-12-08T18:00:00-03:00"
+}

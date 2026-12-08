@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 2,
+  "id": "inv-versao-futura",
+  "kind": "programacao",
+  "meta": {
+    "title": "Versão futura",
+    "initiative": "Teste Inválido"
+  },
+  "theme": {
+    "style": "galeria",
+    "pigment": "musgo"
+  },
+  "items": [],
+  "assets": [],
+  "createdAt": "2026-12-08T18:00:00-03:00",
+  "updatedAt": "2026-12-08T18:00:00-03:00"
+}

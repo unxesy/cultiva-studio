@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "inv-url-invalida",
+  "kind": "portfolio",
+  "meta": {
+    "title": "Link inseguro",
+    "initiative": "Teste Inválido"
+  },
+  "theme": {
+    "style": "galeria",
+    "pigment": "ocre"
+  },
+  "items": [
+    {
+      "id": "proj-xss",
+      "title": "Projeto com link javascript:",
+      "hidden": false,
+      "externalUrl": "javascript:alert('xss')"
+    }
+  ],
+  "assets": [],
+  "createdAt": "2026-12-08T18:00:00-03:00",
+  "updatedAt": "2026-12-08T18:00:00-03:00"
+}

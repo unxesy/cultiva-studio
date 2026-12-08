@@ -1,0 +1,119 @@
+/*
+ * CULTIVA Studio · Base global
+ * Importar uma vez em src/main.tsx, nesta ordem:
+ *   import '@fontsource-variable/fraunces/full.css';
+ *   import '@fontsource-variable/fraunces/full-italic.css';
+ *   import '@fontsource-variable/geist';
+ *   import '@fontsource-variable/geist-mono';
+ *   import './styles/tokens.css';
+ *   import './styles/base.css';
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-ui);
+  font-size: var(--fs-ui-md);
+  line-height: var(--lh-body);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* Foco: anel Tinta com halo Papel, visível sobre Papel, Mesa, Prova e Urucum. */
+:focus-visible {
+  outline: var(--focus-width) solid var(--c-focus);
+  outline-offset: var(--focus-offset);
+  box-shadow: 0 0 0 calc(var(--focus-offset) + var(--focus-width) + 2px) var(--c-focus-halo);
+}
+
+/* Em superfícies escuras (barra inversa, folha de programação em pigmento) */
+[data-surface="dark"] :focus-visible {
+  outline-color: var(--raw-papel);
+  box-shadow: 0 0 0 calc(var(--focus-offset) + var(--focus-width) + 2px) var(--raw-tinta);
+}
+
+::selection {
+  background: var(--raw-mesa);
+  color: var(--raw-tinta);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Rótulo de metadado: mono, caixa-alta, espaçado */
+.meta-label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-ui-xs);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  color: var(--c-text-muted);
+}
+
+/*
+ * Fio com dobra — assinatura da marca.
+ * Linha de 1px que termina numa curva de 8px para baixo, à direita.
+ * Uso: <hr class="fio" /> ou <div class="fio" aria-hidden="true"></div>
+ * Cor: herda currentColor; ajuste com color.
+ */
+.fio {
+  position: relative;
+  height: 9px;
+  margin: 0;
+  border: 0;
+  color: var(--c-text);
+}
+.fio::before {
+  content: "";
+  position: absolute;
+  inset: 0 8px 0 0;
+  border-top: 1px solid currentColor;
+}
+.fio::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 8px;
+  height: 8px;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  border-top-right-radius: 8px;
+}
+.fio--decor {
+  color: var(--c-rule);
+}

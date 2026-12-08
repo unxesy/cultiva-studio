@@ -1,0 +1,45 @@
+# Dependências, caches e saídas regeneráveis
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+blob-report/
+.npm-cache/
+.browsers/
+.vite/
+.cache/
+*.tsbuildinfo
+__pycache__/
+*.py[cod]
+
+# Configuração local, credenciais e perfis
+.env
+.env.*
+!.env.example
+.npmrc
+.netrc
+.aws/
+.ssh/
+.auth/
+storage-state*.json
+credentials.json
+secrets.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Arquivos de trabalho, editor e sistema
+/auditoria-local/
+tmp/
+temp/
+*.tmp
+*.log
+*.swp
+*.swo
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "id": "fixture-agenda-ordenacao",
+  "kind": "programacao",
+  "meta": {
+    "title": "Teste de Ordenação de Agenda",
+    "initiative": "Fixture Automatizada CULTIVA"
+  },
+  "theme": {
+    "style": "galeria",
+    "pigment": "musgo"
+  },
+  "items": [
+    {
+      "id": "sem-data-1",
+      "title": "Atividade Sem Data B (primeiro no array)",
+      "hidden": false,
+      "venue": "Sala 2"
+    },
+    {
+      "id": "dia15-19h",
+      "title": "Show Dia 15 às 19:00",
+      "hidden": false,
+      "date": "2026-12-15",
+      "startTime": "19:00"
+    },
+    {
+      "id": "dia12-empate-a",
+      "title": "Empate A — Dia 12 às 14:00 (manual 1º)",
+      "hidden": false,
+      "date": "2026-12-12",
+      "startTime": "14:00"
+    },
+    {
+      "id": "dia12-sem-hora",
+      "title": "Dia 12 sem horário definido",
+      "hidden": false,
+      "date": "2026-12-12"
+    },
+    {
+      "id": "dia12-empate-b",
+      "title": "Empate B — Dia 12 às 14:00 (manual 2º)",
+      "hidden": false,
+      "date": "2026-12-12",
+      "startTime": "14:00"
+    },
+    {
+      "id": "dia12-09h",
+      "title": "Manhã Dia 12 às 09:30",
+      "hidden": false,
+      "date": "2026-12-12",
+      "startTime": "09:30"
+    },
+    {
+      "id": "oculta-dia10",
+      "title": "Oculta Dia 10 (não pode sair)",
+      "hidden": true,
+      "date": "2026-12-10",
+      "startTime": "10:00"
+    },
+    {
+      "id": "sem-data-2",
+      "title": "Atividade Sem Data A (segundo no array)",
+      "hidden": false,
+      "venue": "Sala 1"
+    }
+  ],
+  "assets": [],
+  "createdAt": "2026-12-08T18:00:00-03:00",
+  "updatedAt": "2026-12-08T18:00:00-03:00"
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "demo-oficina-01",
+  "kind": "programacao",
+  "meta": {
+    "title": "Oficina de gravura",
+    "initiative": "Ateliê de Exemplo",
+    "subtitle": "Três encontros para quem nunca gravou. Material incluso.",
+    "introduction": "Programação de demonstração. O ateliê, as datas e as atividades são fictícios.",
+    "contacts": [
+      {
+        "label": "Inscrições",
+        "value": "(00) 00000-0000"
+      },
+      {
+        "label": "Endereço",
+        "value": "Rua de Exemplo, 100"
+      }
+    ],
+    "credits": "Organização: Ateliê de Exemplo (fictício)."
+  },
+  "theme": {
+    "style": "galeria",
+    "pigment": "musgo"
+  },
+  "items": [
+    {
+      "id": "atividade-01",
+      "title": "Introdução à gravura",
+      "hidden": false,
+      "date": "2026-12-10",
+      "startTime": "14:00",
+      "endTime": "16:00",
+      "venue": "Sala de criação",
+      "category": "Oficina",
+      "admission": "Gratuita, com inscrição prévia",
+      "ageRating": "A partir de 12 anos",
+      "accessibility": [
+        "Intérprete de Libras",
+        "Acesso sem degraus"
+      ],
+      "description": "Apresentação das ferramentas e primeira matriz em borracha."
+    },
+    {
+      "id": "atividade-02",
+      "title": "Impressão e tiragem",
+      "hidden": false,
+      "date": "2026-12-10",
+      "startTime": "16:30",
+      "endTime": "18:00",
+      "venue": "Sala de criação",
+      "category": "Oficina",
+      "admission": "Gratuita, com inscrição prévia"
+    },
+    {
+      "id": "atividade-03",
+      "title": "Mostra dos trabalhos da turma, com conversa aberta ao público",
+      "hidden": false,
+      "date": "2026-12-12",
+      "startTime": "10:00",
+      "venue": "Galeria do ateliê",
+      "category": "Mostra",
+      "admission": "Entrada livre",
+      "ageRating": "Livre"
+    },
+    {
+      "id": "atividade-04",
+      "title": "Encontro de encerramento",
+      "hidden": false,
+      "venue": "A definir",
+      "category": "Encontro",
+      "description": "Sem data confirmada: aparece em “Data a confirmar”."
+    }
+  ],
+  "assets": [],
+  "createdAt": "2026-12-08T12:00:00-03:00",
+  "updatedAt": "2026-12-08T12:00:00-03:00",
+  "isDemo": true
+}
