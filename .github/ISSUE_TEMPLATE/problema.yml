@@ -1,0 +1,59 @@
+name: Algo não funcionou
+description: Um erro, uma tela quebrada ou uma saída diferente do esperado.
+labels: [problema]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por relatar. Não inclua dados pessoais nem informações reais de terceiros. Para falhas de segurança, use o [relato privado](https://github.com/unxesy/cultiva-studio/security/advisories/new).
+  - type: dropdown
+    id: modalidade
+    attributes:
+      label: Material
+      options:
+        - Catálogo
+        - Portfólio
+        - Programação
+        - Biblioteca ou tela de entrada
+        - Outro
+    validations:
+      required: true
+  - type: dropdown
+    id: saida
+    attributes:
+      label: Onde o problema aparece
+      multiple: true
+      options:
+        - Edição
+        - Prova (visualização)
+        - PDF
+        - Página HTML
+        - Texto copiado
+        - Backup .cultiva.json
+        - Gravação local
+  - type: textarea
+    id: passos
+    attributes:
+      label: O que você fez
+      description: Os passos até o problema. Se ele acontece numa demo, diga qual.
+      placeholder: "1. Abri a demo de programação\n2. …"
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: O que esperava e o que aconteceu
+    validations:
+      required: true
+  - type: input
+    id: aparelho
+    attributes:
+      label: Aparelho e navegador
+      placeholder: "Ex.: Android 15, Chrome 159; ou Windows 11, Edge"
+    validations:
+      required: true
+  - type: textarea
+    id: capturas
+    attributes:
+      label: Capturas
+      description: Arraste imagens aqui, se ajudarem.

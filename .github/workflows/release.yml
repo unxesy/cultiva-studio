@@ -1,0 +1,52 @@
+name: Pacote da versão
+
+# Anexa à release publicada o build estático da tag, com licenças e avisos.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  pacote:
+    name: Build em ZIP
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ github.event.release.tag_name }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.release.tag_name }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Montar o pacote
+        run: |
+          pkg="cultiva-studio-${TAG}"
+          mkdir -p "pacote/${pkg}"
+          cp -r dist/. "pacote/${pkg}/"
+          cp THIRD-PARTY-NOTICES.md "pacote/${pkg}/"
+          cat > "pacote/${pkg}/LEIA-ME.txt" <<EOF
+          CULTIVA Studio ${TAG}
+          Build estático da tag ${TAG} (commit ${GITHUB_SHA}).
+
+          Sirva esta pasta por HTTP ou HTTPS, na raiz de um domínio ou num subdiretório.
+          Exemplo local, dentro desta pasta: python -m http.server 8080
+          Abrir index.html direto como arquivo não funciona: o navegador bloqueia os módulos.
+
+          Licenças das fontes: licenses/. Demais dependências: THIRD-PARTY-NOTICES.md.
+          O código do CULTIVA Studio ainda não tem licença de software definida.
+          EOF
+          (cd pacote && zip -qr "../${pkg}.zip" "${pkg}")
+          sha256sum "${pkg}.zip" > "${pkg}.zip.sha256"
+      - name: Anexar à release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" "cultiva-studio-${TAG}.zip" "cultiva-studio-${TAG}.zip.sha256" --clobber

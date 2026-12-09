@@ -1,0 +1,42 @@
+name: Relato de uso ou sugestão
+description: Conte como o Studio se saiu com um material de verdade ou o que faltou.
+labels: [relato]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        O piloto procura entender usos reais. “Abri a demo”, “produzi um arquivo” e “distribuí ao público” são resultados diferentes. Conte até onde você chegou.
+  - type: dropdown
+    id: modalidade
+    attributes:
+      label: Material que você tentou produzir
+      options:
+        - Catálogo
+        - Portfólio
+        - Programação
+    validations:
+      required: true
+  - type: dropdown
+    id: resultado
+    attributes:
+      label: Até onde chegou
+      options:
+        - Abri a demo
+        - Editei com dados meus
+        - Gerei um arquivo (PDF, HTML ou texto)
+        - Distribuí ao público
+        - Desisti no caminho
+    validations:
+      required: true
+  - type: textarea
+    id: relato
+    attributes:
+      label: Como foi
+      description: O que funcionou, onde precisou de ajuda e qual informação faltou.
+    validations:
+      required: true
+  - type: input
+    id: aparelho
+    attributes:
+      label: Aparelho
+      placeholder: "Ex.: celular Android, notebook com Windows"
