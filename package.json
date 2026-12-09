@@ -28,7 +28,7 @@
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "eslint": "^9",
+    "eslint": "^10",
     "happy-dom": "^21.0.4",
     "prettier": "^3",
     "puppeteer-core": "^26.0.0",
