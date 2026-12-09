@@ -141,21 +141,23 @@ export function Gallery({
         </div>
         <div className="g-event__body">
           {itemFigure(i)}
-          <Line
-            value={[i.venue, i.category].filter(Boolean).join(" · ")}
-            cls="g-event__where"
-          />
-          <Facts
-            cls="g-event__facts"
-            rows={[
-              ["Entrada", i.admission],
-              ["Classificação", i.ageRating],
-              [
-                "Acessibilidade",
-                i.accessibility?.filter((s) => s.trim()).join(" · "),
-              ],
-            ]}
-          />
+          <div className="g-event__details">
+            <Line
+              value={[i.venue, i.category].filter(Boolean).join(" · ")}
+              cls="g-event__where"
+            />
+            <Facts
+              cls="g-event__facts"
+              rows={[
+                ["Entrada", i.admission],
+                ["Classificação", i.ageRating],
+                [
+                  "Acessibilidade",
+                  i.accessibility?.filter((s) => s.trim()).join(" · "),
+                ],
+              ]}
+            />
+          </div>
           <Line cls="g-event__text" value={i.description} />
         </div>
       </li>
@@ -203,11 +205,14 @@ export function Gallery({
                 key={date}
                 className={"g-day " + (!date ? "g-day--tbc" : "")}
               >
-                <h2 className="g-day__label">
-                  <span className="g-meta g-meta--pigment">{weekday}</span>
-                  {label}
-                </h2>
-                <ul>{entries.map(event)}</ul>
+                <div className="g-day__opening">
+                  <h2 className="g-day__label">
+                    <span className="g-meta g-meta--pigment">{weekday}</span>
+                    {label}
+                  </h2>
+                  <ul>{event(entries[0])}</ul>
+                </div>
+                {entries.length > 1 && <ul>{entries.slice(1).map(event)}</ul>}
               </section>
             );
           })}
@@ -285,7 +290,9 @@ export function Gallery({
                     {label && <strong>{label}</strong>}
                     <span>
                       {value
-                        .split(/(?<=[@./])(?=[^\s@./]{4})/)
+                        .split(
+                          /(?:(?<=[\p{L}\p{N}_+%.-]@)|(?<=[./]))(?=[^\s@./]{4})/u,
+                        )
                         .map((part, j) => (
                           <Fragment key={j}>
                             {j > 0 && <wbr />}

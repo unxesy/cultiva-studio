@@ -196,14 +196,29 @@ test("agenda portátil em tela estreita e nomes de arquivo sem título", async (
     const sheet = await offline.newPage();
     await sheet.goto(pathToFileURL(path).href);
     await sheet.evaluate(() => document.fonts.ready);
-    expect(
-      (await sheet.locator(".g-day__label").first().boundingBox())!.y,
-    ).toBeLessThan(800);
-    await sheet.screenshot({ path: info.outputPath("programacao-360.png") });
-    await sheet.setViewportSize({ width: 320, height: 800 });
-    expect(
-      await sheet.evaluate(() => document.documentElement.scrollWidth),
-    ).toBe(320);
+    for (const selector of [".g-day__label", ".g-event__time"]) {
+      await expect(sheet.locator(selector).first()).toBeInViewport({
+        ratio: 1,
+      });
+    }
+    for (const width of [320, 360, 390]) {
+      await sheet.setViewportSize({ width, height: 800 });
+      expect(
+        await sheet.evaluate(() => document.documentElement.scrollWidth),
+      ).toBe(width);
+      expect(
+        await sheet
+          .locator(".g-contacts wbr")
+          .evaluateAll((points) =>
+            points.some((point) =>
+              /(?:^|\s)@$/.test(point.previousSibling?.textContent ?? ""),
+            ),
+          ),
+      ).toBe(false);
+      await sheet.screenshot({
+        path: info.outputPath("programacao-" + width + ".png"),
+      });
+    }
     await expect(sheet.locator(".g-contacts")).toBeVisible();
   } finally {
     await offline.close();

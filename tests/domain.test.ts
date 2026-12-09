@@ -130,3 +130,15 @@ it("rejeita cabeçalhos truncados com mensagem legível", () => {
     }),
   ).toThrow("Cabeçalho JPEG incompleto.");
 });
+
+it("mantém o @ inicial junto do perfil e conserva quebras de e-mail e URL", () => {
+  const p = blank("programacao");
+  const value =
+    "Contato · @perfil.exemplo · nome@example.org · https://example.org/pagina";
+  p.meta.contacts = [{ label: "", value }];
+  const page = html(p);
+  expect(page).toContain("@perfil.<wbr/>exemplo");
+  expect(page).toContain("nome@<wbr/>example.org");
+  expect(page).toContain("https://<wbr/>example.org/<wbr/>pagina");
+  expect(plain(p)).toContain(value);
+});
